@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- Ambitype is installed through the stores only: the Mac App Store and the Microsoft Store. There is no download.
-     STORES: when a store goes live, replace each of its "Coming soon" badges (hero, Install, closing; search for
-     store-mac / store-win) with a link styled class="store", e.g.
-       <a class="store" href="https://apps.apple.com/app/id…"><small>Download on the</small><b>Mac App Store</b></a>
+<!-- Mac: a free download, the installer of the latest release of this repository on GitHub. The links name
+     releases/latest/download/Ambitype.pkg, so they never change: every release keeps that file name.
+     Windows: the Microsoft Store. When it goes live, replace each of its "Coming soon" badges (hero, Install,
+     closing; search for store-win) with a link styled class="store", e.g.
        <a class="store" href="https://apps.microsoft.com/detail/…"><small>Get it from</small><b>Microsoft Store</b></a>
-     and update the line under each card in Install. -->
+     and update the line under the Windows card in Install. -->
 <html lang="en" data-os="any">
 <head>
 <meta charset="utf-8">
@@ -312,7 +312,7 @@
         <h1 id="hero-title">Typed in the wrong layout? Keep typing.</h1>
         <p class="lead">Ambitype notices a word typed in the wrong keyboard layout, retypes it the way you meant and switches the layout, as you type, in any app. <span class="w">ghbdtn</span> becomes <span class="w">привет</span>, usually before you finish the word.</p>
         <div class="btns">
-          <span class="store soon get-mac store-mac" aria-disabled="true"><small>Coming soon to the</small><b>Mac App Store</b></span>
+          <a class="store get-mac store-mac" href="https://github.com/nauroman/ambitype-site/releases/latest/download/Ambitype.pkg"><small>Free download</small><b>Ambitype for Mac</b></a>
           <span class="store soon get-win store-win" aria-disabled="true"><small>Coming soon to the</small><b>Microsoft Store</b></span>
         </div>
         <ul class="facts" aria-label="Facts">
@@ -475,14 +475,14 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="install-title">Install</h2>
-        <p class="intro">Ambitype comes only from the Mac App Store and the Microsoft Store. The store installs it and keeps it up to date. It needs no account with us.</p>
+        <p class="intro">Ambitype is free. The Mac installer is signed by its developer and checked by Apple. It needs no account with us.</p>
       </div>
       <div class="dl">
         <div>
           <h3>Mac</h3>
-          <p class="muted">macOS 14 Sonoma or later.</p>
-          <div class="btns"><span class="store soon store-mac" aria-disabled="true"><small>Coming soon to the</small><b>Mac App Store</b></span></div>
-          <p class="small">Not in the Mac App Store yet. This page will link to it as soon as it is.</p>
+          <p class="muted">macOS 14 Sonoma or later, Apple silicon or Intel.</p>
+          <div class="btns"><a class="store store-mac" href="https://github.com/nauroman/ambitype-site/releases/latest/download/Ambitype.pkg"><small>Free download</small><b>Ambitype for Mac</b></a></div>
+          <p class="small">Ambitype never checks for updates by itself. To update, download it again here. <a href="https://github.com/nauroman/ambitype-site/releases">All versions and what changed</a></p>
         </div>
         <div>
           <h3>Windows</h3>
@@ -502,7 +502,7 @@
       </div>
       <div class="setup">
         <ol>
-          <li><span><b>Install.</b> Get Ambitype from the Mac App Store and open it.</span></li>
+          <li><span><b>Install.</b> Download the installer above, open it and follow its steps. Ambitype opens when it finishes.</span></li>
           <li><span><b>Allow Accessibility access.</b> macOS asks right away: open System Settings → Privacy &amp; Security → Accessibility and turn on Ambitype. The menu bar then shows your current layout, such as <b>EN</b>.</span></li>
           <li><span><b>Have two layouts.</b> Ambitype needs at least two. Add one in System Settings → Keyboard → Text Input → Input Sources: Edit…</span></li>
           <li><span><b>Type.</b> That's all. The language models are inside the app, and the settings are already tuned.</span></li>
@@ -545,7 +545,7 @@
         <div><dt>The menu bar shows a warning triangle</dt><dd>Ambitype has no Accessibility access yet. Click the triangle, choose <b>Grant Accessibility access…</b> and turn on Ambitype.</dd></div>
         <div><dt>The switch is on, but Ambitype still asks for access</dt><dd>In Accessibility settings, select Ambitype and remove it with <b>−</b>. Then choose <b>Grant Accessibility access…</b> in the Ambitype menu and turn it on again.</dd></div>
         <div><dt>Why doesn't it work in Terminal?</dt><dd>Terminals, password managers, virtual machines and remote desktops are off from the start: a retyped word there could run a command or reach another computer. You can turn Ambitype on for them in Settings.</dd></div>
-        <div><dt>Does it need the internet?</dt><dd>No. Everything happens on your computer, and Ambitype never connects to the internet, not even to check for updates. The store keeps it up to date.</dd></div>
+        <div><dt>Does it need the internet?</dt><dd>No. Everything happens on your computer, and Ambitype never connects to the internet, not even to check for updates. To update, download the latest version from this page.</dd></div>
       </dl>
     </div>
   </section>
@@ -554,10 +554,10 @@
     <div class="wrap">
       <div>
         <h2 id="closing-title">Never retype a word in the wrong layout again.</h2>
-        <p class="intro">Coming soon to the Mac App Store and the Microsoft Store.</p>
+        <p class="intro">Free for Mac. Coming soon to the Microsoft Store.</p>
       </div>
       <div class="btns">
-        <span class="store soon get-mac store-mac" aria-disabled="true"><small>Coming soon to the</small><b>Mac App Store</b></span>
+        <a class="store get-mac store-mac" href="https://github.com/nauroman/ambitype-site/releases/latest/download/Ambitype.pkg"><small>Free download</small><b>Ambitype for Mac</b></a>
         <span class="store soon get-win store-win" aria-disabled="true"><small>Coming soon to the</small><b>Microsoft Store</b></span>
       </div>
     </div>
