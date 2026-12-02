@@ -1,0 +1,893 @@
+<!doctype html>
+<!-- Ambitype is installed through the stores only: the Mac App Store and the Microsoft Store. There is no download.
+     STORES: when a store goes live, replace each of its "Coming soon" badges (hero, Install, closing; search for
+     store-mac / store-win) with a link styled class="store", e.g.
+       <a class="store" href="https://apps.apple.com/app/id…"><small>Download on the</small><b>Mac App Store</b></a>
+       <a class="store" href="https://apps.microsoft.com/detail/…"><small>Get it from</small><b>Microsoft Store</b></a>
+     and update the line under each card in Install. -->
+<html lang="en" data-os="any">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ambitype: the keyboard layout fixes itself</title>
+<meta name="description" content="Typed in the wrong keyboard layout? Ambitype notices it as you type, retypes the word the way you meant and switches the layout, in any app. ghbdtn becomes привет. Works offline, 11 languages built in.">
+<meta property="og:title" content="Ambitype">
+<meta property="og:description" content="Typed in the wrong layout? Keep typing. ghbdtn becomes привет, in any app.">
+<meta property="og:image" content="https://nauroman.github.io/ambitype-site/images/icon-512.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="images/favicon-64.png">
+<style>
+  /* Layout: a quiet desk in the macOS manner. Mist canvas, white sheets, hairlines. One accent, the blue caret
+     of the app icon, marks what Ambitype changed; ink buttons stand for the store badges. Keys appear as real
+     keycaps with two legends, Latin and Cyrillic, because that is what the app is about. */
+  :root {
+    --paper: #f4f4f6;      /* canvas */
+    --sheet: #ffffff;      /* windows, panels */
+    --ink: #1c1c1f;        /* text and main buttons, the "A" of the icon */
+    --ink-2: #5e5e66;      /* secondary text */
+    --rule: #e1e1e6;       /* hairlines */
+    --caret: #007aff;      /* the icon's caret: changes, focus, links */
+    --caret-text: #0062cc; /* the accent as text on light ground (AA) */
+    --caret-wash: #e8f1ff; /* faint accent fill */
+    --on-ink: #ffffff;
+    --strike: #8e8e96;
+    --cap: #ffffff;        /* keycap face */
+    --cap-edge: #c8c8d0;   /* keycap wall */
+    --shadow: rgba(28, 28, 31, .14);
+
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --r-panel: 14px; --r-btn: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f0f11; --sheet: #19191c; --ink: #ececf0; --ink-2: #a2a2ab; --rule: #2a2a30;
+      --caret: #3d9bff; --caret-text: #5aaaff; --caret-wash: #142338; --on-ink: #0f0f11; --strike: #7d7d86;
+      --cap: #26262b; --cap-edge: #08080a; --shadow: rgba(0, 0, 0, .45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f0f11; --sheet: #19191c; --ink: #ececf0; --ink-2: #a2a2ab; --rule: #2a2a30;
+    --caret: #3d9bff; --caret-text: #5aaaff; --caret-wash: #142338; --on-ink: #0f0f11; --strike: #7d7d86;
+    --cap: #26262b; --cap-edge: #08080a; --shadow: rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; }
+  a { color: var(--caret-text); text-underline-offset: .18em; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--caret); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.02em; }
+  h3 { font-size: 1.2rem; line-height: 1.3; }
+  p { margin: 0; text-wrap: pretty; }
+  .wrap { max-width: 1120px; margin-inline: auto;
+    padding-left: max(var(--s5), env(safe-area-inset-left, 0px)); padding-right: max(var(--s5), env(safe-area-inset-right, 0px)); }
+  @media (max-width: 480px) { .wrap { padding-left: max(var(--s4), env(safe-area-inset-left, 0px)); padding-right: max(var(--s4), env(safe-area-inset-right, 0px)); } }
+  .muted { color: var(--ink-2); }
+  .small { font-size: 15px; color: var(--ink-2); }
+  .intro { max-width: 40rem; color: var(--ink-2); margin-top: var(--s3); }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 12px; z-index: 30; background: var(--ink); color: var(--on-ink); padding: 8px 12px; border-radius: 8px; }
+
+  /* Words as typed and as fixed */
+  .w { font-weight: 500; white-space: nowrap; }
+  del.w { color: var(--strike); text-decoration: line-through; text-decoration-color: var(--caret); text-decoration-thickness: 2px; font-weight: 400; }
+  ins.w { color: var(--caret-text); text-decoration: none; font-weight: 600; }
+  .to { color: var(--strike); margin: 0 .35em; }
+
+  /* Keycaps */
+  .keys { display: inline-flex; gap: .3em; vertical-align: baseline; }
+  kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9em; height: 1.8em; padding: 0 .45em;
+    font: 600 .85em/1 var(--font); color: var(--ink); background: var(--cap); border: 1px solid var(--rule); border-radius: .45em;
+    box-shadow: inset 0 -.14em 0 var(--cap-edge); }
+
+  /* Header */
+  header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--rule); }
+  header.top .wrap { display: flex; align-items: center; gap: var(--s5); height: 60px; }
+  .brand { display: flex; align-items: center; gap: var(--s2); font-weight: 600; font-size: 18px; color: var(--ink); text-decoration: none; }
+  .brand img { width: 28px; height: 28px; }
+  nav.sections { margin-left: auto; display: flex; gap: var(--s5); font-size: 15px; }
+  nav.sections a { color: var(--ink-2); text-decoration: none; }
+  nav.sections a:hover { color: var(--ink); }
+  .head-cta { padding: 7px 15px; border-radius: 999px; background: var(--ink); color: var(--on-ink);
+    font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+  .head-cta:hover { filter: brightness(1.15); }
+  @media (max-width: 940px) { nav.sections { display: none; } .head-cta { margin-left: auto; } }
+
+  /* Store badges. Until a store goes live its badge is a dashed "Coming soon". */
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s3); }
+  .store { display: inline-flex; flex-direction: column; justify-content: center; min-height: 52px; padding: var(--s2) var(--s5);
+    border-radius: var(--r-btn); text-decoration: none; line-height: 1.15; font-weight: 600; font-size: 16px;
+    background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); transition: transform .2s var(--ease), filter .2s var(--ease); }
+  .store small { font-size: 12px; font-weight: 400; opacity: .8; }
+  .store b { font-size: 17px; font-weight: 600; }
+  a.store:hover { filter: brightness(1.15); transform: translateY(-1px); }
+  .store.soon { background: transparent; color: var(--ink-2); border: 1px dashed var(--strike); cursor: default; }
+  :root[data-os="mac"] .get-win, :root[data-os="win"] .get-mac { display: none; }
+
+  .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font-size: 15px; color: var(--ink-2); }
+  .facts li { display: inline-flex; align-items: center; gap: var(--s2); }
+  .facts svg { width: 14px; height: 14px; flex: none; color: var(--caret); }
+
+  /* Hero */
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s8); align-items: center; padding-block: var(--s8) var(--s9); }
+  .hero-text { display: grid; gap: var(--s5); justify-items: start; min-width: 0; }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); line-height: 1.03; letter-spacing: -.035em; }
+  .hero .lead { font-size: clamp(18px, 1.6vw, 20px); color: var(--ink-2); max-width: 31rem; }
+  .hero .lead .w { color: var(--ink); }
+  @media (max-width: 960px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s7); padding-block: var(--s7) var(--s8); } }
+
+  /* The live message */
+  .desk { display: grid; gap: var(--s4); min-width: 0; }
+  .demo { position: relative; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-panel);
+    box-shadow: 0 24px 48px -28px var(--shadow), 0 1px 3px var(--shadow); overflow: hidden; }
+  .menubar { display: flex; align-items: center; justify-content: flex-end; gap: var(--s4); height: 28px; padding: 0 var(--s4);
+    background: color-mix(in srgb, var(--paper) 70%, var(--sheet)); border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); }
+  .menubar .mb-hint { margin-right: auto; font-size: 12px; }
+  .layout-label { display: inline-grid; place-items: center; min-width: 30px; height: 20px; padding: 0 6px; border-radius: 5px;
+    font: 600 12px/1 var(--mono); color: var(--ink); transition: background .25s var(--ease), color .25s var(--ease); }
+  .layout-label.flip { background: var(--caret); color: #fff; }
+  .demo-bar { display: flex; align-items: center; gap: var(--s2); height: 40px; padding: 0 var(--s4); border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); }
+  .demo-bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .demo-bar i:nth-child(2) { background: #febc2e; }
+  .demo-bar i:nth-child(3) { background: #28c840; margin-right: var(--s3); }
+  .mail-head { display: grid; padding: 0 var(--s5); font-size: 14px; color: var(--ink-2); }
+  .mail-head span { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
+  .doc { min-height: 9.6em; padding: var(--s4) var(--s5) var(--s5); font-size: clamp(17px, 1.7vw, 19px); line-height: 1.6; cursor: text; outline: none; }
+  .doc:focus-visible { box-shadow: inset 0 0 0 2px var(--caret); border-radius: 0 0 var(--r-panel) var(--r-panel); }
+  .doc .ln { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.6em; }
+  .doc .fresh { border-radius: 3px; box-shadow: inset 0 -2px 0 var(--caret); }
+  .doc .placeholder { color: var(--strike); }
+  .caret { display: inline-block; width: 2px; height: 1.15em; margin: 0 -1px; vertical-align: -.18em; background: var(--caret); border-radius: 1px; }
+  .doc.idle .caret, .doc:focus .caret { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
+  .press { display: inline-flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s4) var(--s2) var(--s2); border-radius: 12px;
+    border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 15px var(--font); cursor: pointer;
+    transition: border-color .2s var(--ease); }
+  .press:hover { border-color: var(--caret); }
+  .press kbd { font-size: 18px; transition: transform .12s var(--ease), box-shadow .12s var(--ease), background .12s var(--ease), color .12s var(--ease); }
+  .press.down kbd { transform: translateY(2px); box-shadow: inset 0 0 0 var(--cap-edge); background: var(--caret); color: #fff; border-color: var(--caret); }
+  .press.plain { padding: var(--s2) var(--s4); min-height: 44px; }
+  .controls .hint { font-size: 14px; color: var(--ink-2); flex-basis: 100%; }
+  :root[data-touch] .kbd-only { display: none; }
+
+  .edits { display: grid; gap: var(--s1); min-height: 6.2em; font-size: 15px; }
+  .edits .what { font-size: 14px; color: var(--ink-2); font-weight: 600; }
+  .edits ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .edits li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); }
+  .edits .note { color: var(--ink-2); font-size: 14px; }
+
+  /* Sections */
+  section { scroll-margin-top: 64px; }
+  .sec { padding-block: var(--s9); }
+  .band { background: var(--sheet); border-block: 1px solid var(--rule); }
+  .sec-head { margin-bottom: var(--s7); }
+  @media (max-width: 760px) { .sec { padding-block: var(--s8); } .sec-head { margin-bottom: var(--s6); } }
+
+  /* Same keys, two words */
+  .board { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s8); align-items: center; }
+  @media (max-width: 900px) { .board { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
+  .duo { display: grid; gap: var(--s5); justify-items: start; min-width: 0; }
+  .caps { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cap2 { position: relative; width: 60px; height: 60px; border-radius: 9px; background: var(--cap); border: 1px solid var(--rule);
+    box-shadow: inset 0 -4px 0 var(--cap-edge), 0 1px 2px var(--shadow); font: 500 18px/1 var(--font); }
+  .cap2 .lat { position: absolute; left: 10px; top: 9px; color: var(--strike); }
+  .cap2 .cyr { position: absolute; right: 10px; bottom: 12px; color: var(--caret-text); font-weight: 650; }
+  @media (max-width: 420px) { .cap2 { width: 48px; height: 48px; font-size: 16px; } .cap2 .lat { left: 7px; top: 6px; } .cap2 .cyr { right: 7px; bottom: 9px; } }
+  .readings { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2) var(--s4); font-size: 16px; align-items: baseline; }
+  .readings dt { color: var(--ink-2); font-size: 14px; }
+  .readings dd { margin: 0; }
+  .readings .verdict { color: var(--ink-2); font-size: 14px; margin-left: var(--s2); }
+  .principles { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
+  .principles li { padding-left: var(--s4); border-left: 2px solid var(--rule); color: var(--ink-2); }
+  .principles b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5) var(--s6); margin-top: var(--s8); }
+  .stats div { border-top: 2px solid var(--ink); padding-top: var(--s3); }
+  .stats strong { display: block; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stats p { color: var(--ink-2); font-size: 15px; margin-top: var(--s2); }
+  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Small fixes */
+  .fixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+  @media (max-width: 960px) { .fixes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .fixes { grid-template-columns: minmax(0, 1fr); } }
+  .fix { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
+  .fix h3 { font-size: 18px; }
+  .fix ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); font-size: 19px; }
+  .fix p { font-size: 15px; color: var(--ink-2); }
+
+  /* One tap of Option */
+  .tap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s8); align-items: start; }
+  @media (max-width: 860px) { .tap { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
+  .opt { display: grid; gap: var(--s4); justify-items: start; }
+  .opt-key { display: grid; place-items: center; width: 132px; height: 112px; border-radius: 16px; background: var(--cap); border: 1px solid var(--rule);
+    box-shadow: inset 0 -7px 0 var(--cap-edge), 0 12px 32px -18px var(--shadow); font: 500 44px/1 var(--font); color: var(--ink); position: relative; }
+  .opt-key small { position: absolute; left: 14px; bottom: 16px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .opt-key::after { content: ""; position: absolute; right: 18px; top: 18px; width: 3px; height: 26px; border-radius: 2px; background: var(--caret); }
+  .tap-ex { display: grid; gap: var(--s2); font-size: 18px; }
+  .tap-ex span { font-size: 14px; color: var(--ink-2); }
+  .points { margin: var(--s5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s3); color: var(--ink-2); max-width: 40rem; }
+  .points li { padding-left: var(--s4); border-left: 2px solid var(--rule); }
+  .points b { color: var(--ink); font-weight: 600; }
+
+  /* Languages */
+  .langs { list-style: none; margin: 0 0 var(--s6); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .langs li { padding: var(--s2) 14px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); font-size: 16px; }
+  .langs li span { color: var(--ink-2); margin-left: .4em; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) var(--s7); }
+  .cols h3 { font-size: 17px; margin-bottom: var(--s1); }
+  .cols p { color: var(--ink-2); font-size: 16px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Install */
+  .dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: var(--r-panel); background: var(--sheet); overflow: hidden; }
+  .dl > div { display: grid; gap: var(--s3); align-content: start; padding: var(--s6); }
+  .dl > div + div { border-left: 1px solid var(--rule); }
+  .dl h3 { font-size: 24px; }
+  .dl .btns { margin-top: var(--s1); }
+  @media (max-width: 680px) {
+    .dl { grid-template-columns: minmax(0, 1fr); }
+    .dl > div { padding: var(--s5); }
+    .dl > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+
+  /* Setup */
+  .setup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); }
+  .setup ol { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  .setup li { counter-increment: step; display: grid; grid-template-columns: var(--s6) minmax(0, 1fr); gap: var(--s2); color: var(--ink-2); }
+  .setup li::before { content: counter(step); font-weight: 600; color: var(--caret-text); font-variant-numeric: tabular-nums; }
+  .setup li b { color: var(--ink); font-weight: 600; }
+  .aside { display: grid; gap: var(--s4); align-content: start; }
+  .why { padding: var(--s4) var(--s5); border-radius: 12px; background: var(--caret-wash); }
+  .why.plain { background: var(--paper); border: 1px solid var(--rule); }
+  .why h4 { font-size: 16px; margin-bottom: var(--s1); }
+  .why p { font-size: 16px; }
+  @media (max-width: 860px) { .setup { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
+
+  /* Privacy */
+  .privacy-lead { font-size: clamp(1.5rem, 2.8vw, 2.125rem); line-height: 1.22; letter-spacing: -.02em; font-weight: 600; max-width: 46rem; text-wrap: balance; margin-top: var(--s4); }
+  .privacy-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) var(--s7); margin-top: var(--s7); }
+  .privacy-facts div { border-top: 2px solid var(--ink); padding-top: var(--s3); }
+  .privacy-facts h3 { font-size: 17px; margin-bottom: var(--s1); }
+  .privacy-facts p { color: var(--ink-2); font-size: 16px; }
+  @media (max-width: 760px) { .privacy-facts { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Questions */
+  .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s8); margin: 0; }
+  .faq dt { font-weight: 600; margin-bottom: var(--s2); }
+  .faq dd { margin: 0; color: var(--ink-2); }
+  @media (max-width: 760px) { .faq { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } }
+
+  /* Closing */
+  .closing .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s5) var(--s7); align-items: center; padding-block: var(--s8); }
+  .closing h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+  @media (max-width: 860px) { .closing .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+  footer { border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 15px; }
+  footer .wrap { display: grid; gap: var(--s3); padding-block: var(--s5) var(--s7); }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); }
+  footer a { color: var(--ink-2); }
+  footer .credits { font-size: 13px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="images/favicon-64.png" width="28" height="28" alt="">Ambitype</a>
+    <nav class="sections" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#fixes">Fixes</a>
+      <a href="#option">Undo</a>
+      <a href="#languages">Languages</a>
+      <a href="#setup">Setup</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#help">Questions</a>
+    </nav>
+    <a class="head-cta" href="#install">Install</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-title">Typed in the wrong layout? Keep typing.</h1>
+        <p class="lead">Ambitype notices a word typed in the wrong keyboard layout, retypes it the way you meant and switches the layout, as you type, in any app. <span class="w">ghbdtn</span> becomes <span class="w">привет</span>, usually before you finish the word.</p>
+        <div class="btns">
+          <span class="store soon get-mac store-mac" aria-disabled="true"><small>Coming soon to the</small><b>Mac App Store</b></span>
+          <span class="store soon get-win store-win" aria-disabled="true"><small>Coming soon to the</small><b>Microsoft Store</b></span>
+        </div>
+        <ul class="facts" aria-label="Facts">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No account</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Never goes online</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>11 languages built in</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing to set up</li>
+        </ul>
+      </div>
+
+      <div class="desk">
+        <div class="demo">
+          <div class="menubar"><span class="mb-hint">Menu bar</span><span>Ambitype</span><span class="layout-label" id="layout-label" title="The current layout, as Ambitype shows it in the menu bar">EN</span></div>
+          <div class="demo-bar"><i></i><i></i><i></i>New Message</div>
+          <div class="mail-head"><span>To: Anna</span></div>
+          <div class="doc idle" id="doc" tabindex="0" role="textbox" aria-multiline="true"
+               aria-label="Sample message. Click it and type in the wrong keyboard layout to see Ambitype fix it.">
+            <div class="ln">привет как дела</div><div class="ln">see you tomorrow</div><div class="ln">я дома<span class="caret"></span></div>
+          </div>
+        </div>
+        <div class="controls" id="controls" hidden>
+          <button type="button" class="press" id="tap"><kbd>⌥</kbd><span id="tap-label">Tap to undo or convert</span></button>
+          <button type="button" class="press plain" id="replay">Replay</button>
+          <span class="hint kbd-only" id="hint">Click the message and type <b>ghbdtn rfr ltkf</b> on your keyboard, in any layout. Tap <kbd>⌥</kbd> or <kbd>Alt</kbd> on its own to undo a fix.</span>
+        </div>
+        <div class="edits" id="edits-box">
+          <span class="what">What Ambitype did</span>
+          <ol id="edits">
+            <li><del class="w">ghb</del><span class="to">→</span><ins class="w">при</ins><span class="note">switched to Russian after three letters</span></li>
+            <li><del class="w">ыуу</del><span class="to">→</span><ins class="w">see</ins><span class="note">switched to English</span></li>
+            <li><del class="w">tomorow</del><span class="to">→</span><ins class="w">tomorrow</ins><span class="note">obvious typo</span></li>
+            <li><del class="w">z</del><span class="to">→</span><ins class="w">я</ins><span class="note">fixed once the next word made it clear</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="sec band" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-title">Same keys, two words</h2>
+        <p class="intro">Every word you type is read in every layout you use. A small model of each language scores each reading, and Ambitype keeps the one that reads as a word. The models are inside the app and answer in about a millisecond.</p>
+      </div>
+      <div class="board">
+        <div class="duo">
+          <div class="caps" role="img" aria-label="Six keys with two legends each: G and П, H and Р, B and И, D and В, T and Е, N and Т">
+            <span class="cap2"><span class="lat">G</span><span class="cyr">П</span></span>
+            <span class="cap2"><span class="lat">H</span><span class="cyr">Р</span></span>
+            <span class="cap2"><span class="lat">B</span><span class="cyr">И</span></span>
+            <span class="cap2"><span class="lat">D</span><span class="cyr">В</span></span>
+            <span class="cap2"><span class="lat">T</span><span class="cyr">Е</span></span>
+            <span class="cap2"><span class="lat">N</span><span class="cyr">Т</span></span>
+          </div>
+          <dl class="readings">
+            <dt>English layout</dt><dd><del class="w">ghbdtn</del><span class="verdict">not English</span></dd>
+            <dt>Russian layout</dt><dd><ins class="w">привет</ins><span class="verdict">a common Russian word</span></dd>
+          </dl>
+        </div>
+        <ul class="principles">
+          <li><b>It reads the whole line.</b>The next word can fix the one before it, or take back a change: <span class="w">z ljvf</span> becomes <span class="w">я дома</span>, not <span class="w">z дома</span>.</li>
+          <li><b>It switches early.</b>A clear word switches after two or three letters, so the rest of it already comes out right.</li>
+          <li><b>It leaves what it isn't sure of.</b>Names, code, paths and abbreviations stay as typed. <span class="w">cd ~/</span> stays, and a <span class="w">{</span> typed as a bracket doesn't become <span class="w">Х</span>.</li>
+        </ul>
+      </div>
+      <div class="stats">
+        <div><strong>11</strong><p>languages with a model of their own, and every keyboard layout you use.</p></div>
+        <div><strong>29 ms</strong><p>from the key press to the fixed word (median), measured with real key presses in TextEdit and Chrome.</p></div>
+        <div><strong>~1 MB</strong><p>per language model, built into the app. Nothing to download.</p></div>
+        <div><strong>0</strong><p>connections to the internet. Ambitype works entirely on your computer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fixes" class="sec" aria-labelledby="fixes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="fixes-title">Small fixes on the way</h2>
+        <p class="intro">While it watches the layout, Ambitype also fixes slips it can be sure of. Where two spellings could both be right, it leaves the word alone.</p>
+      </div>
+      <div class="fixes">
+        <div class="fix">
+          <h3>Wrong layout</h3>
+          <ul><li><del class="w">ghbdtn</del><span class="to">→</span><ins class="w">привет</ins></li><li><del class="w">руддщ</del><span class="to">→</span><ins class="w">hello</ins></li></ul>
+          <p>Retyped, and the layout switched, so the next words come out right too.</p>
+        </div>
+        <div class="fix">
+          <h3>Obvious typos</h3>
+          <ul><li><del class="w">becuase</del><span class="to">→</span><ins class="w">because</ins></li><li><del class="w">сегодян</del><span class="to">→</span><ins class="w">сегодня</ins></li></ul>
+          <p>Only when exactly one word fits. Names, slang and terms stay as typed. You can turn it off: Fix obvious typos.</p>
+        </div>
+        <div class="fix">
+          <h3>Ё in Russian</h3>
+          <ul><li><del class="w">еще</del><span class="to">→</span><ins class="w">ещё</ins></li><li><del class="w">все равно</del><span class="to">→</span><ins class="w">всё равно</ins></li></ul>
+          <p>Only where ё is certain. When a word could go either way, the next word decides: <span class="w">все люди</span> stays.</p>
+        </div>
+        <div class="fix">
+          <h3>Missing accents</h3>
+          <ul><li><del class="w">ecole</del><span class="to">→</span><ins class="w" lang="fr">école</ins></li><li><del class="w">manana</del><span class="to">→</span><ins class="w" lang="es">mañana</ins></li><li><del class="w">zolw</del><span class="to">→</span><ins class="w" lang="pl">żółw</ins></li></ul>
+          <p>French, Spanish, Italian, Portuguese, German, Polish, Czech and Turkish, only where the accent is certain.</p>
+        </div>
+        <div class="fix">
+          <h3>TWo CApitals</h3>
+          <ul><li><del class="w">ПРивет</del><span class="to">→</span><ins class="w">Привет</ins></li><li><del class="w">HEllo</del><span class="to">→</span><ins class="w">Hello</ins></li></ul>
+          <p>A Shift held a moment too long. <span class="w">MHz</span>, <span class="w">IDs</span> and <span class="w">GmbH</span> stay.</p>
+        </div>
+        <div class="fix">
+          <h3>Smileys</h3>
+          <ul><li><del class="w">Ж)</del><span class="to">→</span><ins class="w">:)</ins></li><li><del class="w">:)</del><span class="to">→</span><ins class="w">🙂</ins></li></ul>
+          <p>A smiley typed in the Russian layout is retyped as you meant it. Turning smileys into emoji is a setting, off at first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="option" class="sec band" aria-labelledby="option-title">
+    <div class="wrap tap">
+      <div class="opt">
+        <span class="opt-key" role="img" aria-label="The Option key"><small>option</small>⌥</span>
+        <div class="tap-ex">
+          <span>Ambitype wrote</span><div><ins class="w">привет</ins></div>
+          <span>One tap of ⌥</span><div><span class="w">ghbdtn</span> <span class="muted">back as you typed it</span></div>
+          <span>Another tap</span><div><ins class="w">привет</ins> <span class="muted">converted again</span></div>
+        </div>
+      </div>
+      <div>
+        <h2 id="option-title">Wrong guess? Tap ⌥.</h2>
+        <p class="intro">Tap Option on its own, quickly, and Ambitype puts the word at the cursor back the way you typed it. If it didn't change that word, the same tap converts it to your other layout. To fix text typed earlier, select it and tap ⌥.</p>
+        <ul class="points">
+          <li><b>It learns from you.</b> Take back the same word twice, and Ambitype leaves it as typed from then on. It is listed under Never convert in Settings.</li>
+          <li><b>Option still works as usual.</b> Only a quick tap on its own counts. <span class="keys"><kbd>⌥</kbd><kbd>←</kbd></span> still jumps a word back.</li>
+          <li><b>Three or more layouts?</b> Each tap moves the word to the next one.</li>
+          <li><b>Prefer another shortcut?</b> Choose one in Settings.</li>
+          <li><b>Rather type on your own in some app?</b> Choose Disable in <i>app name</i> in the menu bar. Terminals, password managers, virtual machines and remote desktops are off from the start.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages" class="sec" aria-labelledby="languages-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="languages-title">All your layouts, 11 languages built in</h2>
+        <p class="intro">Ambitype works with every keyboard layout you have added to your computer, not only Russian and English. These languages have models of their own:</p>
+      </div>
+      <ul class="langs" aria-label="Languages with a model">
+        <li>English</li><li>Russian <span lang="ru">Русский</span></li><li>Ukrainian <span lang="uk">Українська</span></li><li>German <span lang="de">Deutsch</span></li>
+        <li>French <span lang="fr">Français</span></li><li>Spanish <span lang="es">Español</span></li><li>Italian <span lang="it">Italiano</span></li>
+        <li>Portuguese <span lang="pt">Português</span></li><li>Polish <span lang="pl">Polski</span></li><li>Czech <span lang="cs">Čeština</span></li><li>Turkish <span lang="tr">Türkçe</span></li>
+      </ul>
+      <div class="cols">
+        <div><h3>Other layouts</h3><p>A layout without its own model is read with one that shares its letters: Swedish with English, Kazakh with Russian. Ambitype then converts its words only to or from another alphabet.</p></div>
+        <div><h3>Look-alike layouts</h3><p>Layouts that type the same letters, such as US and Canadian, are never mixed up. Turn off any layout you don't want Ambitype to use in Settings.</p></div>
+        <div><h3>Input methods</h3><p>Japanese, Chinese, Korean and other input methods are left alone: while one is on, Ambitype doesn't retype or switch anything.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="sec band" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="install-title">Install</h2>
+        <p class="intro">Ambitype comes only from the Mac App Store and the Microsoft Store. The store installs it and keeps it up to date. It needs no account with us.</p>
+      </div>
+      <div class="dl">
+        <div>
+          <h3>Mac</h3>
+          <p class="muted">macOS 14 Sonoma or later.</p>
+          <div class="btns"><span class="store soon store-mac" aria-disabled="true"><small>Coming soon to the</small><b>Mac App Store</b></span></div>
+          <p class="small">Not in the Mac App Store yet. This page will link to it as soon as it is.</p>
+        </div>
+        <div>
+          <h3>Windows</h3>
+          <p class="muted">Coming to the Microsoft Store.</p>
+          <div class="btns"><span class="store soon store-win" aria-disabled="true"><small>Coming soon to the</small><b>Microsoft Store</b></span></div>
+          <p class="small">Not in the Microsoft Store yet. This page will link to it as soon as it is.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup" class="sec" aria-labelledby="setup-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="setup-title">Set up on a Mac in a minute</h2>
+        <p class="intro">You do this once. Ambitype can then start by itself when you log in.</p>
+      </div>
+      <div class="setup">
+        <ol>
+          <li><span><b>Install.</b> Get Ambitype from the Mac App Store and open it.</span></li>
+          <li><span><b>Allow Accessibility access.</b> macOS asks right away: open System Settings → Privacy &amp; Security → Accessibility and turn on Ambitype. The menu bar then shows your current layout, such as <b>EN</b>.</span></li>
+          <li><span><b>Have two layouts.</b> Ambitype needs at least two. Add one in System Settings → Keyboard → Text Input → Input Sources: Edit…</span></li>
+          <li><span><b>Type.</b> That's all. The language models are inside the app, and the settings are already tuned.</span></li>
+        </ol>
+        <div class="aside">
+          <div class="why">
+            <h4>Why the Mac asks for Accessibility access</h4>
+            <p>macOS lets an app see the keys you press and type for you only with your permission. Ambitype needs it to notice a word in the wrong layout and retype it. What you type stays in memory and never leaves your Mac.</p>
+          </div>
+          <div class="why plain">
+            <h4>Tip: let Ambitype do the correcting</h4>
+            <p>Turn off <b>Correct spelling automatically</b> in System Settings → Keyboard → Text Input → Edit…, so macOS doesn't change a word before Ambitype does.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="sec band" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Privacy</h2>
+      <p class="privacy-lead">What you type stays on your computer. Ambitype never connects to the internet: no requests, no statistics, no update checks.</p>
+      <div class="privacy-facts">
+        <div><h3>Kept in memory only</h3><p>The line you are typing and the words being checked live in memory until you quit. Only your settings are saved, including your Never convert words.</p></div>
+        <div><h3>No account, no tracking</h3><p>No sign-in, no analytics, no ads. The language models come inside the app, so there is nothing to download.</p></div>
+        <div><h3>A log only if you ask</h3><p>The decision log for troubleshooting is off. If you turn it on, it is written only to your Mac and readable only by you; turning it off deletes it. <a href="privacy.html">Privacy policy</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" class="sec" aria-labelledby="help-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="help-title">Questions</h2>
+        <p class="intro">Something else? <a href="https://github.com/nauroman/ambitype-site/issues">See questions others asked</a> or <a href="https://github.com/nauroman/ambitype-site/issues/new">ask a new one on GitHub</a>.</p>
+      </div>
+      <dl class="faq">
+        <div><dt>Where is Ambitype after I open it?</dt><dd>It has no window. Look in the menu bar for the current layout, such as EN or RU. Click it to turn Ambitype on or off, convert the last word, turn it off in the app you are using, or open Settings.</dd></div>
+        <div><dt>It changed a word I meant to type</dt><dd>Tap <kbd>⌥</kbd> on its own right away to put the word back. Take back the same word twice, and Ambitype keeps it as typed from then on.</dd></div>
+        <div><dt>The menu bar shows a warning triangle</dt><dd>Ambitype has no Accessibility access yet. Click the triangle, choose <b>Grant Accessibility access…</b> and turn on Ambitype.</dd></div>
+        <div><dt>The switch is on, but Ambitype still asks for access</dt><dd>In Accessibility settings, select Ambitype and remove it with <b>−</b>. Then choose <b>Grant Accessibility access…</b> in the Ambitype menu and turn it on again.</dd></div>
+        <div><dt>Why doesn't it work in Terminal?</dt><dd>Terminals, password managers, virtual machines and remote desktops are off from the start: a retyped word there could run a command or reach another computer. Turn Ambitype on for them in Settings → Don't work in these apps.</dd></div>
+        <div><dt>Does it need the internet?</dt><dd>No. Everything happens on your computer, and Ambitype never connects to the internet, not even to check for updates. The store keeps it up to date.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="closing band" aria-labelledby="closing-title">
+    <div class="wrap">
+      <div>
+        <h2 id="closing-title">Never retype a word in the wrong layout again.</h2>
+        <p class="intro">Coming soon to the Mac App Store and the Microsoft Store.</p>
+      </div>
+      <div class="btns">
+        <span class="store soon get-mac store-mac" aria-disabled="true"><small>Coming soon to the</small><b>Mac App Store</b></span>
+        <span class="store soon get-win store-win" aria-disabled="true"><small>Coming soon to the</small><b>Microsoft Store</b></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Ambitype</span>
+      <span><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/nauroman/ambitype-site/issues">Questions</a></span>
+    </div>
+    <p class="credits">Ambitype's language models are built from FrequencyWords (Hermit Dave, OpenSubtitles 2018, CC BY-SA 4.0) and the Leipzig Corpora Collection (CC BY 4.0); the ё dictionary is eyo (MIT). The demo on this page uses the most frequent FrequencyWords words.</p>
+  </div>
+</footer>
+
+<script src="words.js"></script>
+<script>
+(function () {
+  "use strict";
+  // Everything here runs in the page and makes no network requests.
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Mac or Windows: the store badge for the visitor's computer comes first. Phones and others see both.
+  var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  var ua = navigator.userAgent;
+  var touch = navigator.maxTouchPoints > 1;
+  if (/^win/i.test(platform) || /Windows NT/.test(ua)) root.setAttribute("data-os", "win");
+  else if ((/^mac/i.test(platform) || /Macintosh/.test(ua)) && !touch) root.setAttribute("data-os", "mac");
+  if (touch && !matchMedia("(pointer: fine)").matches) root.setAttribute("data-touch", "");
+
+  // ---- Two layouts, by physical key (KeyboardEvent.code), so the visitor's own layout doesn't matter.
+  var EN = {}, RU = {};
+  function keys(map, codes, plain, shifted) {
+    for (var i = 0; i < codes.length; i++) map[codes[i]] = [plain[i], shifted[i]];
+  }
+  var letterCodes = "QWERTYUIOPASDFGHJKLZXCVBNM".split("").map(function (c) { return "Key" + c; });
+  keys(EN, letterCodes, "qwertyuiopasdfghjklzxcvbnm", "QWERTYUIOPASDFGHJKLZXCVBNM");
+  keys(RU, letterCodes, "йцукенгшщзфывапролдячсмить", "ЙЦУКЕНГШЩЗФЫВАПРОЛДЯЧСМИТЬ");
+  var punct = ["BracketLeft", "BracketRight", "Semicolon", "Quote", "Comma", "Period", "Slash", "Backquote", "Minus", "Equal"];
+  keys(EN, punct, "[];',./`-=", "{}:\"<>?~_+");
+  keys(RU, punct, "хъжэбю.ё-=", "ХЪЖЭБЮ,Ё_+");
+  var digits = "1234567890".split("").map(function (d) { return "Digit" + d; });
+  keys(EN, digits, "1234567890", "!@#$%^&*()");
+  keys(RU, digits, "1234567890", "!\"№;%:?*()");
+  var LAYOUT = { en: EN, ru: RU };
+  var NAME = { en: "English", ru: "Russian" };
+  var CODE_OF = { en: {}, ru: {} };   // character → [code, shift], per layout
+  ["en", "ru"].forEach(function (l) {
+    Object.keys(LAYOUT[l]).forEach(function (code) { var m = LAYOUT[l][code]; CODE_OF[l][m[0]] = [code, false]; CODE_OF[l][m[1]] = [code, true]; });
+  });
+  var other = function (l) { return l === "en" ? "ru" : "en"; };
+
+  // ---- Words: a few thousand frequent words per language stand in for the app's language models.
+  var lex = {};
+  ["en", "ru"].forEach(function (l) {
+    var words = new Set(((window.DEMO_WORDS || {})[l] || "").split(" ")), prefixes = new Set();
+    words.forEach(function (w) { for (var i = 1; i <= w.length; i++) prefixes.add(w.slice(0, i)); });
+    lex[l] = { words: words, prefixes: prefixes };
+  });
+  var LETTERS = { en: /^[a-z]+$/, ru: /^[а-яё]+$/ };
+  var TYPOS = { tomorow: "tomorrow", becuase: "because", teh: "the", recieve: "receive", definately: "definitely",
+    "сегодян": "сегодня", "пожалуйтса": "пожалуйста", "превет": "привет", "спасибл": "спасибо" };
+  function core(s) { return s.replace(/^[(«"']+/, "").replace(/[.,!?;:)»"…]+$/, "").toLowerCase(); }
+  function isWord(l, w) { return LETTERS[l].test(w) && lex[l].words.has(w); }
+  function isPrefix(l, w) { return LETTERS[l].test(w) && lex[l].prefixes.has(w); }
+
+  // ---- The message: finished lines, then the line being typed as words and spaces.
+  var layout = "en", done = [], line = [], edits = [], dirty = false;
+  function text(tok) {
+    if (tok.override) return tok.override;
+    return tok.keys.map(function (k) { var m = LAYOUT[k.l][k.code]; return m ? m[k.shift ? 1 : 0] : ""; }).join("");
+  }
+  function readAs(tok, l) { return core(tok.keys.map(function (k) { var m = LAYOUT[l][k.code]; return m ? m[k.shift ? 1 : 0] : ""; }).join("")); }
+  // A word that was fixed as a whole (a typo) becomes keys again once it is edited further.
+  function materialize(tok) {
+    if (!tok.override) return;
+    var l = tok.keys[tok.keys.length - 1].l;
+    tok.keys = tok.override.split("").map(function (ch) { var c = CODE_OF[l][ch]; return c && { code: c[0], shift: c[1], l: l }; }).filter(Boolean);
+    tok.override = null;
+  }
+  function lastWord() { for (var i = line.length - 1; i >= 0; i--) if (line[i].word) return line[i]; return null; }
+  function wordBefore(tok) { var i = line.indexOf(tok); for (i--; i >= 0; i--) if (line[i].word) return line[i]; return null; }
+
+  var labelEl = document.getElementById("layout-label");
+  function setLayout(l) {
+    if (l === layout) return;
+    layout = l;
+    labelEl.textContent = l.toUpperCase();
+    labelEl.classList.add("flip");
+    setTimeout(function () { labelEl.classList.remove("flip"); }, 500);
+  }
+
+  function note(from, to, what) {
+    edits.push({ from: from, to: to, what: what });
+    if (edits.length > 4) edits.shift();
+    renderEdits();
+  }
+  function flash(tok) {
+    tok.fresh = true;
+    setTimeout(function () { tok.fresh = false; render(); }, 1400);
+  }
+
+  // Convert a word to layout l. "early" when it happens mid-word.
+  function convert(tok, l, why) {
+    var before = text(tok);
+    tok.undo = { keys: tok.keys.map(function (k) { return k.l; }), override: tok.override };
+    tok.keys.forEach(function (k) { k.l = l; });
+    tok.fixed = true;
+    flash(tok);
+    note(before, text(tok), why);
+    setLayout(l);
+    // A one-letter word before it is decided by this one: "z ljvf" becomes "я дома".
+    var prev = wordBefore(tok);
+    if (prev && !prev.fixed && !prev.locked && prev.keys.length === 1 && prev.keys[0].l !== l) {
+      var cur = readAs(prev, prev.keys[0].l), alt = readAs(prev, l);
+      if (!isWord(prev.keys[0].l, cur) && isWord(l, alt)) {
+        var was = text(prev);
+        prev.undo = { keys: [prev.keys[0].l], override: prev.override };
+        prev.keys[0].l = l; prev.fixed = true; flash(prev);
+        note(was, text(prev), "fixed once the next word made it clear");
+      }
+    }
+  }
+
+  // While typing: from three letters on, a word that can't be the start of a word in its layout but can in the other.
+  function checkEarly(tok) {
+    if (tok.fixed || tok.locked || tok.override || tok.keys.length < 3) return;
+    var l = tok.keys[tok.keys.length - 1].l, a = readAs(tok, l), b = readAs(tok, other(l));
+    if (a.length < 3 || a.indexOf("'") >= 0) return;
+    if (!isPrefix(l, a) && isPrefix(other(l), b)) convert(tok, other(l), "switched to " + NAME[other(l)] + " after " + tok.keys.length + " letters");
+  }
+  // When the word ends: the layout, then an obvious typo.
+  function checkEnd(tok) {
+    if (!tok || tok.locked || tok.override) return;
+    var l = tok.keys[tok.keys.length - 1].l;
+    if (!tok.fixed && tok.keys.length > 1) {
+      var a = readAs(tok, l), b = readAs(tok, other(l));
+      if (a.indexOf("'") < 0 && !isWord(l, a) && isWord(other(l), b)) { convert(tok, other(l), "switched to " + NAME[other(l)]); l = other(l); }
+    }
+    var w = readAs(tok, l), fix = TYPOS[w];
+    if (fix && !isWord(l, w)) {
+      var before = text(tok), out = /^\p{Lu}/u.test(before) ? fix[0].toUpperCase() + fix.slice(1) : fix;
+      tok.undo = { keys: tok.keys.map(function (k) { return k.l; }), override: tok.override };
+      tok.override = before.replace(new RegExp(w, "i"), out);
+      tok.fixed = true; flash(tok);
+      note(before, tok.override, "obvious typo");
+    }
+  }
+
+  // One tap of Option: undo the last fix of the word at the cursor, or else convert it.
+  function optionTap() {
+    var tok = lastWord();
+    if (!tok) return;
+    var before = text(tok);
+    if (tok.fixed && tok.undo) {
+      tok.keys.forEach(function (k, i) { k.l = tok.undo.keys[i]; });
+      tok.override = tok.undo.override;
+      tok.fixed = false; tok.locked = true; tok.undo = null;
+      setLayout(tok.keys[tok.keys.length - 1].l);
+      flash(tok);
+      note(before, text(tok), "⌥: back as typed");
+    } else {
+      tok.override = null;
+      var l = other(tok.keys[tok.keys.length - 1].l);
+      tok.keys.forEach(function (k) { k.l = l; });
+      tok.locked = true; tok.fixed = false;
+      setLayout(l);
+      flash(tok);
+      note(before, text(tok), "⌥: converted to " + NAME[l]);
+    }
+    render();
+  }
+
+  var pauseTimer = null;
+  function type(code, shift) {
+    if (!LAYOUT[layout][code]) return false;
+    var tok = line[line.length - 1];
+    if (!tok || !tok.word) { tok = { word: true, keys: [] }; line.push(tok); }
+    materialize(tok);
+    tok.keys.push({ code: code, shift: !!shift, l: layout });
+    checkEarly(tok);
+    clearTimeout(pauseTimer);
+    pauseTimer = setTimeout(function () { checkEnd(lastWord()); render(); }, 700);
+    return true;
+  }
+  function space() {
+    clearTimeout(pauseTimer);
+    var tok = line[line.length - 1];
+    if (tok && tok.word) checkEnd(tok);
+    line.push({ space: true });
+  }
+  function enter() {
+    clearTimeout(pauseTimer);
+    var tok = line[line.length - 1];
+    if (tok && tok.word) checkEnd(tok);
+    done.push(line); line = [];
+    if (done.length > 3) done.shift();
+  }
+  function backspace() {
+    var tok = line[line.length - 1];
+    if (!tok) { if (done.length) line = done.pop(); return; }
+    if (tok.space) { line.pop(); return; }
+    materialize(tok);
+    tok.keys.pop();
+    if (!tok.keys.length) line.pop();
+  }
+
+  var doc = document.getElementById("doc");
+  function lineNode(toks, withCaret) {
+    var row = document.createElement("div");
+    row.className = "ln";
+    toks.forEach(function (tok) {
+      if (tok.space) { row.append(" "); return; }
+      var s = document.createElement("span");
+      s.textContent = text(tok);
+      if (tok.fresh) s.className = "fresh";
+      row.append(s);
+    });
+    if (withCaret) { var c = document.createElement("span"); c.className = "caret"; row.append(c); }
+    return row;
+  }
+  function render() {
+    var rows = done.map(function (l) { return lineNode(l, false); });
+    rows.push(lineNode(line, true));
+    doc.replaceChildren.apply(doc, rows);
+  }
+  var editsEl = document.getElementById("edits");
+  function renderEdits() {
+    var items = edits.map(function (e) {
+      var li = document.createElement("li"), d = document.createElement("del"), t = document.createElement("span"),
+          n = document.createElement("ins"), w = document.createElement("span");
+      d.className = "w"; d.textContent = e.from; t.className = "to"; t.textContent = "→";
+      n.className = "w"; n.textContent = e.to; w.className = "note"; w.textContent = e.what;
+      li.append(d, t, n, w);
+      return li;
+    });
+    editsEl.replaceChildren.apply(editsEl, items);
+  }
+  function reset() {
+    clearTimeout(pauseTimer);
+    done = []; line = []; edits = []; layout = "en"; labelEl.textContent = "EN";
+    render(); renderEdits();
+  }
+
+  // ---- The tour: the same engine, fed the keys a person would press. They start on the English layout.
+  function keysFor(s) {
+    var out = [];
+    s.split("").forEach(function (ch) {
+      if (ch === " ") out.push({ space: true });
+      else if (ch === "\n") out.push({ enter: true });
+      else if (ch === "~") out.push({ wait: 900 });          // a pause in typing: obvious typos are fixed then
+      else out.push({ code: CODE_OF.en[ch][0], shift: CODE_OF.en[ch][1] });
+    });
+    return out;
+  }
+  // "привет как дела" typed on English; "see you tomorow" typed on Russian; "я дома" typed on English.
+  var script = keysFor("ghbdtn rfr ltkf\nsee you tomorow~\nz ljvf");
+  var tourTimer = null, step = 0, touring = false;
+  function play(ev) {
+    if (ev.space) space(); else if (ev.enter) enter(); else if (ev.code) type(ev.code, ev.shift);
+    if (ev.wait) { checkEnd(lastWord()); }
+    render();
+  }
+  function tick() {
+    if (!touring) return;
+    if (document.hidden) { tourTimer = setTimeout(tick, 500); return; }
+    if (step >= script.length) {
+      checkEnd(lastWord()); render();
+      tourTimer = setTimeout(function () { reset(); step = 0; tick(); }, 4000);
+      return;
+    }
+    var ev = script[step++];
+    play(ev);
+    var delay = ev.wait || (ev.enter ? 650 : ev.space ? 160 : 95 + Math.random() * 70);
+    tourTimer = setTimeout(tick, delay);
+  }
+  function startTour() {
+    reset(); step = 0;
+    if (reduce) { script.forEach(play); checkEnd(lastWord()); render(); return; }
+    touring = true; doc.classList.add("idle");
+    tourTimer = setTimeout(tick, 900);
+  }
+  function stopTour() {
+    if (!touring) return;
+    touring = false; clearTimeout(tourTimer); doc.classList.remove("idle");
+  }
+
+  // ---- The visitor's turn: click the message and type. Physical keys, any layout of the visitor's own.
+  var takenOver = false, editsBox = document.getElementById("edits-box");
+  function takeOver() {
+    if (takenOver) return;
+    takenOver = true; stopTour(); reset();
+    editsBox.setAttribute("aria-live", "polite");   // only for what the visitor does, not for the looping tour
+    var p = document.createElement("span");
+    p.className = "placeholder"; p.textContent = "Type ghbdtn rfr ltkf…";
+    doc.firstChild.append(p);
+  }
+  // Phones and tablets have no physical keys to read, so there the message only plays the tour.
+  if (root.hasAttribute("data-touch")) doc.removeAttribute("tabindex");
+  else doc.addEventListener("focus", takeOver);
+  var optDownAt = 0, optClean = false;
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Alt") { optDownAt = e.timeStamp; optClean = true; e.preventDefault(); return; }
+    optClean = false;
+    if (e.metaKey || e.ctrlKey || e.altKey || e.key === "Tab") return;
+    takeOver();
+    var handled = true;
+    if (e.key === " ") space();
+    else if (e.key === "Enter") enter();
+    else if (e.key === "Backspace") backspace();
+    else handled = type(e.code, e.shiftKey);
+    if (handled) { e.preventDefault(); render(); }
+  });
+  doc.addEventListener("keyup", function (e) {
+    if (e.key !== "Alt") return;
+    e.preventDefault();
+    if (optClean && e.timeStamp - optDownAt < 350) { takeOver(); optionTap(); pressAnim(); }
+    optClean = false;
+  });
+
+  var tapBtn = document.getElementById("tap");
+  function pressAnim() { tapBtn.classList.add("down"); setTimeout(function () { tapBtn.classList.remove("down"); }, 180); }
+  tapBtn.addEventListener("click", function () { stopTour(); editsBox.setAttribute("aria-live", "polite"); optionTap(); pressAnim(); });
+  document.getElementById("replay").addEventListener("click", function () { takenOver = false; startTour(); });
+
+  document.getElementById("controls").hidden = false;
+  startTour();
+})();
+</script>
+</body>
+</html>
