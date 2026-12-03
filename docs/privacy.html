@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ambitype Privacy Policy</title>
-<meta name="description" content="Ambitype works entirely on your computer. It goes online only to check for updates, collects nothing and keeps what you type only in memory.">
+<meta name="description" content="Ambitype works entirely on your computer. It collects nothing and keeps what you type only in memory. The Mac version goes online only to check for updates; the Windows version, updated by the Microsoft Store, never does.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="images/favicon-64.png">
 <style>
@@ -39,20 +39,20 @@
     <div><h1>Ambitype Privacy Policy</h1><p style="margin:4px 0 0">Effective December 2, 2026</p></div>
   </header>
 
-  <p class="lead">Ambitype works entirely on your computer. It goes online only to check for updates, collects nothing, and keeps what you type only in memory.</p>
+  <p class="lead">Ambitype works entirely on your computer. It collects nothing and keeps what you type only in memory. The Mac version goes online only to check for updates; the Windows version, updated by the Microsoft Store, never does.</p>
 
   <h2>What Ambitype does with your typing</h2>
-  <p>To notice a word typed in the wrong keyboard layout, Ambitype sees the keys you press, with the permission you give it (Accessibility access on a Mac). It keeps the line you are typing in memory and checks it against language models that are built into the app. When it fixes a word, it retypes that word in the app you are using.</p>
+  <p>To notice a word typed in the wrong keyboard layout, Ambitype sees the keys you press, with the permission you give it (Accessibility access on a Mac; Windows asks for none). Where the app you type in shows it, Ambitype also reads the text right before the cursor (through Accessibility on a Mac, UI Automation on Windows), so that it retypes only the word it means to. It keeps the line you are typing in memory and checks it against language models that are built into the app. When it fixes a word, it retypes that word in the app you are using. It leaves password fields alone and, on Windows, windows of programs running as administrator.</p>
   <p>Typed text is never written to disk, except in the troubleshooting log described below, and never leaves your computer. Words being checked are held in memory only until you quit Ambitype.</p>
 
   <h2>What is saved</h2>
   <ul>
     <li><b>Your settings</b>, including the words you keep as typed and the apps where Ambitype is off. They stay on your computer.</li>
-    <li><b>The troubleshooting log, only if you turn it on.</b> It is off by default and exists to find out why a word was or wasn't fixed. It contains what you type, is written only to your Mac (<code>~/Library/Logs/Ambitype</code>), is readable only by your user account, and is deleted when you turn it off.</li>
+    <li><b>The troubleshooting log, only if you turn it on.</b> It is off by default and exists to find out why a word was or wasn't fixed. It contains what you type, is written only to your computer (on a Mac <code>~/Library/Logs/Ambitype</code>, on Windows Ambitype&rsquo;s own folder in your user profile), is readable only by your user account, and is deleted when you turn it off.</li>
   </ul>
 
   <h2>What is not collected</h2>
-  <p>Ambitype has no servers and no accounts. It goes online for updates only: once a day the Mac version reads the list of versions (<code>appcast.xml</code>) from this website and, when there is a newer version, downloads it from GitHub. These requests carry nothing about you or what you type; like any download, they show GitHub your IP address and the version of Ambitype. There are no analytics, no crash reports, no advertising and no tracking. The language models come inside the app. Nothing is shared with or sold to anyone.</p>
+  <p>Ambitype has no servers and no accounts. It goes online for updates only: once a day the Mac version reads the list of versions (<code>appcast.xml</code>) from this website and, when there is a newer version, downloads it from GitHub. The Windows version never goes online: the Microsoft Store updates it. The update requests carry nothing about you or what you type; like any download, they show GitHub your IP address and the version of Ambitype. There are no analytics, no crash reports, no advertising and no tracking. The language models come inside the app. Nothing is shared with or sold to anyone.</p>
 
   <h2>Downloads</h2>
   <p>The Mac version is downloaded from GitHub, which also hosts this website. The Windows version will come from the Microsoft Store. GitHub and Microsoft handle the downloads under their own privacy policies; Ambitype receives no personal information from them.</p>
