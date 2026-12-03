@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The newest version of Ambitype for Mac, read once a day by the installed apps. Written by build-installer.sh. -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Ambitype</title>
+    <link>https://nauroman.github.io/ambitype-site/</link>
+    <item>
+      <title>Ambitype 1.1.0</title>
+      <pubDate>Thu, 03 Dec 2026 02:11:40 +0000</pubDate>
+      <sparkle:version>202612021910</sparkle:version>
+      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/nauroman/ambitype-site/releases/tag/v1.1.0</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nauroman/ambitype-site/releases/download/v1.1.0/Ambitype-1.1.0.zip" type="application/octet-stream" sparkle:edSignature="pnYKagDPq/qoCITb9LjXDXkMqhhKkeiECUPPojLcwhN/OnCmEy8TS/v5dbmuFsj4rMptkV5ZltJzor3rS+QuAw==" length="29641025"/>
+    </item>
+  </channel>
+</rss>

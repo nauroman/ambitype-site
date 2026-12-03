@@ -11,6 +11,8 @@ the Mac releases and the questions: [ask one in Issues](https://github.com/nauro
 
 - `docs/index.html`: the page, with no build step and no external requests.
 - `docs/privacy.html`: the privacy policy.
+- `docs/appcast.xml`: the newest Mac version, which the installed apps read once a day to update themselves
+  (Sparkle). The app's `build-installer.sh` writes it; publish it only after the release it points at.
 - `docs/words.js`: frequent words for the live demo on the page, from
   [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (Hermit Dave, OpenSubtitles 2018), CC BY-SA 4.0.
 
