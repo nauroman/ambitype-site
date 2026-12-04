@@ -1,10 +1,7 @@
 <!doctype html>
 <!-- Mac: a free download, the installer of the latest release of this repository on GitHub. The links name
      releases/latest/download/Ambitype.pkg, so they never change: every release keeps that file name.
-     Windows: the Microsoft Store. When it goes live, replace each of its "Coming soon" badges (hero, Install,
-     closing; search for store-win) with a link styled class="store", e.g.
-       <a class="store" href="https://apps.microsoft.com/detail/…"><small>Get it from</small><b>Microsoft Store</b></a>
-     and update the line under the Windows card in Install. -->
+     Windows: the Microsoft Store, product 9MTKJSZ9W3QK (hero, Install, closing; search for store-win). -->
 <html lang="en" data-os="any">
 <head>
 <meta charset="utf-8">
@@ -102,7 +99,7 @@
   .head-cta:hover { filter: brightness(1.15); }
   @media (max-width: 940px) { nav.sections { display: none; } .head-cta { margin-left: auto; } }
 
-  /* Store badges. Until a store goes live its badge is a dashed "Coming soon". */
+  /* Store badges. */
   .btns { display: flex; flex-wrap: wrap; gap: var(--s3); }
   .store { display: inline-flex; flex-direction: column; justify-content: center; min-height: 52px; padding: var(--s2) var(--s5);
     border-radius: var(--r-btn); text-decoration: none; line-height: 1.15; font-weight: 600; font-size: 16px;
@@ -110,7 +107,6 @@
   .store small { font-size: 12px; font-weight: 400; opacity: .8; }
   .store b { font-size: 17px; font-weight: 600; }
   a.store:hover { filter: brightness(1.15); transform: translateY(-1px); }
-  .store.soon { background: transparent; color: var(--ink-2); border: 1px dashed var(--strike); cursor: default; }
   :root[data-os="mac"] .get-win, :root[data-os="win"] .get-mac { display: none; }
 
   .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font-size: 15px; color: var(--ink-2); }
@@ -313,7 +309,7 @@
         <p class="lead">Ambitype notices a word typed in the wrong keyboard layout, retypes it the way you meant and switches the layout, as you type, in any app. <span class="w">ghbdtn</span> becomes <span class="w">привет</span>, usually before you finish the word.</p>
         <div class="btns">
           <a class="store get-mac store-mac" href="https://github.com/nauroman/ambitype-site/releases/latest/download/Ambitype.pkg"><small>Free download</small><b>Ambitype for Mac</b></a>
-          <span class="store soon get-win store-win" aria-disabled="true"><small>Coming soon to the</small><b>Microsoft Store</b></span>
+          <a class="store get-win store-win" href="https://apps.microsoft.com/detail/9MTKJSZ9W3QK"><small>Get it from the</small><b>Microsoft Store</b></a>
         </div>
         <ul class="facts" aria-label="Facts">
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No account</li>
@@ -486,9 +482,9 @@
         </div>
         <div>
           <h3>Windows</h3>
-          <p class="muted">Coming to the Microsoft Store.</p>
-          <div class="btns"><span class="store soon store-win" aria-disabled="true"><small>Coming soon to the</small><b>Microsoft Store</b></span></div>
-          <p class="small">Not in the Microsoft Store yet. This page will link to it as soon as it is.</p>
+          <p class="muted">Windows 10 (version 1809 or later) or Windows 11.</p>
+          <div class="btns"><a class="store store-win" href="https://apps.microsoft.com/detail/9MTKJSZ9W3QK"><small>Get it from the</small><b>Microsoft Store</b></a></div>
+          <p class="small">The Microsoft Store keeps it up to date. For now it has 11 of the 13 languages: Bulgarian and Hebrew come with its next update.</p>
         </div>
       </div>
     </div>
@@ -554,11 +550,11 @@
     <div class="wrap">
       <div>
         <h2 id="closing-title">Never retype a word in the wrong layout again.</h2>
-        <p class="intro">Free for Mac. Coming soon to the Microsoft Store.</p>
+        <p class="intro">Free for Mac and Windows.</p>
       </div>
       <div class="btns">
         <a class="store get-mac store-mac" href="https://github.com/nauroman/ambitype-site/releases/latest/download/Ambitype.pkg"><small>Free download</small><b>Ambitype for Mac</b></a>
-        <span class="store soon get-win store-win" aria-disabled="true"><small>Coming soon to the</small><b>Microsoft Store</b></span>
+        <a class="store get-win store-win" href="https://apps.microsoft.com/detail/9MTKJSZ9W3QK"><small>Get it from the</small><b>Microsoft Store</b></a>
       </div>
     </div>
   </section>
