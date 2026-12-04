@@ -32,6 +32,9 @@
     --cap: #ffffff;        /* keycap face */
     --cap-edge: #c8c8d0;   /* keycap wall */
     --shadow: rgba(28, 28, 31, .14);
+    --heart: #e5394a;      /* Donate only */
+    --heart-wash: #fff0f1;
+    --heart-edge: #ffd3d8;
 
     --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -44,14 +47,14 @@
     :root:not([data-theme="light"]) {
       --paper: #0f0f11; --sheet: #19191c; --ink: #ececf0; --ink-2: #a2a2ab; --rule: #2a2a30;
       --caret: #3d9bff; --caret-text: #5aaaff; --caret-wash: #142338; --on-ink: #0f0f11; --strike: #7d7d86;
-      --cap: #26262b; --cap-edge: #08080a; --shadow: rgba(0, 0, 0, .45);
+      --cap: #26262b; --cap-edge: #08080a; --shadow: rgba(0, 0, 0, .45); --heart: #ff6b78; --heart-wash: #2c1619; --heart-edge: #4a2328;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
     --paper: #0f0f11; --sheet: #19191c; --ink: #ececf0; --ink-2: #a2a2ab; --rule: #2a2a30;
     --caret: #3d9bff; --caret-text: #5aaaff; --caret-wash: #142338; --on-ink: #0f0f11; --strike: #7d7d86;
-    --cap: #26262b; --cap-edge: #08080a; --shadow: rgba(0, 0, 0, .45);
+    --cap: #26262b; --cap-edge: #08080a; --shadow: rgba(0, 0, 0, .45); --heart: #ff6b78; --heart-wash: #2c1619; --heart-edge: #4a2328;
     color-scheme: dark;
   }
 
@@ -98,7 +101,15 @@
   .head-cta { padding: 7px 15px; border-radius: 999px; background: var(--ink); color: var(--on-ink);
     font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
   .head-cta:hover { filter: brightness(1.15); }
-  @media (max-width: 940px) { nav.sections { display: none; } .head-cta { margin-left: auto; } }
+  /* Donate: the one warm colour on the page, a heart on a rose wash, so it is seen without competing with Install. */
+  .head-actions { display: flex; align-items: center; gap: var(--s2); }
+  .head-donate, .donate { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; text-decoration: none; white-space: nowrap; font-weight: 600;
+    background: var(--heart-wash); color: var(--ink); border: 1px solid var(--heart-edge); transition: border-color .2s var(--ease), transform .2s var(--ease); }
+  .head-donate { padding: 6px 14px; font-size: 15px; }
+  .head-donate:hover, .donate:hover { border-color: var(--heart); }
+  .heart { color: var(--heart); font-size: 1.05em; line-height: 1; }
+  @media (max-width: 940px) { nav.sections { display: none; } .head-actions { margin-left: auto; } }
+  @media (max-width: 360px) { header.top .wrap { gap: var(--s3); } .head-donate, .head-cta { padding-inline: 11px; } }
 
   /* Store badges. */
   .btns { display: flex; flex-wrap: wrap; gap: var(--s3); }
@@ -281,6 +292,13 @@
   .closing h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
   @media (max-width: 860px) { .closing .wrap { grid-template-columns: minmax(0, 1fr); } }
 
+  /* Support */
+  .support .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4) var(--s6); padding-block: var(--s7); }
+  .support h2 { font-size: 22px; letter-spacing: -.01em; }
+  .support p { color: var(--ink-2); max-width: 40rem; margin-top: var(--s1); font-size: 16px; }
+  .donate { min-height: 52px; padding: var(--s2) var(--s5); font-size: 17px; }
+  a.donate:hover { transform: translateY(-1px); }
+
   footer { border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 15px; }
   footer .wrap { display: grid; gap: var(--s3); padding-block: var(--s5) var(--s7); }
   footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); }
@@ -307,7 +325,10 @@
       <a href="#privacy">Privacy</a>
       <a href="#help">Questions</a>
     </nav>
-    <a class="head-cta" href="#install">Install</a>
+    <div class="head-actions">
+      <a class="head-donate" href="https://ko-fi.com/nauroman"><span class="heart" aria-hidden="true">♥</span>Donate</a>
+      <a class="head-cta" href="#install">Install</a>
+    </div>
   </div>
 </header>
 
@@ -576,13 +597,23 @@
       </div>
     </div>
   </section>
+
+  <section id="support" class="support" aria-labelledby="support-title">
+    <div class="wrap">
+      <div>
+        <h2 id="support-title">Support Ambitype</h2>
+        <p>Ambitype is free. If it saves you time, you can leave a tip on Ko-fi. It pays for the Apple developer membership and for time to keep Ambitype updated.</p>
+      </div>
+      <a class="donate" href="https://ko-fi.com/nauroman"><span class="heart" aria-hidden="true">♥</span>Donate on Ko-fi</a>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="row">
       <span>© 2026 Ambitype</span>
-      <span><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/nauroman/ambitype-site/issues">Questions</a></span>
+      <span><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/nauroman/ambitype-site/issues">Questions</a> · <a href="https://ko-fi.com/nauroman">Donate</a></span>
     </div>
     <p class="credits">Ambitype's language models are built from FrequencyWords (Hermit Dave, OpenSubtitles 2018, CC BY-SA 4.0) and the Leipzig Corpora Collection (CC BY 4.0); the ё dictionary is eyo (MIT). The demo on this page uses the most frequent FrequencyWords words.</p>
   </div>
