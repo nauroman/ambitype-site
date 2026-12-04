@@ -6,7 +6,7 @@ The website of Ambitype, a keyboard layout switcher that fixes words typed in th
 
 Ambitype for Mac is a free download from this repository's
 [Releases](https://github.com/nauroman/ambitype-site/releases): a signed and notarized installer. The Windows
-version will come from the Microsoft Store. This repository holds the website (`docs/`, served by GitHub Pages),
+version is in the [Microsoft Store](https://apps.microsoft.com/detail/9MTKJSZ9W3QK). This repository holds the website (`docs/`, served by GitHub Pages),
 the Mac releases and the questions: [ask one in Issues](https://github.com/nauroman/ambitype-site/issues).
 
 - `docs/index.html`: the page, with no build step and no external requests.
@@ -19,6 +19,3 @@ the Mac releases and the questions: [ask one in Issues](https://github.com/nauro
 The page links to `releases/latest/download/Ambitype.pkg`, so every release attaches its installer under that
 name and the links never change. The app's source is private; its `mac/scripts/build-installer.sh` builds the
 installer and says how to publish it.
-
-When the Microsoft Store goes live, replace its "Coming soon" badges in `docs/index.html` (the comment at the top
-of the file says where).
