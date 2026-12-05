@@ -373,7 +373,7 @@
     <div class="wrap">
       <div class="hero-text">
         <h1 id="hero-title">Typed in the wrong layout? Keep typing.</h1>
-        <p class="lead">Ambitype notices a word typed in the wrong keyboard layout, retypes it the way you meant and switches the layout, as you type, in any app. <span class="w">ghbdtn</span> becomes <span class="w">привет</span>, usually before you finish the word.</p>
+        <p class="lead">Ambitype notices a word typed in the wrong keyboard layout, retypes it the way you meant and switches the layout, as you type, in any app. <span class="w" data-ex="typed">ghbdtn</span> becomes <span class="w" data-ex="word" lang="ru">привет</span>, usually before you finish the word.</p>
         <p class="no-going-back">It’s so handy that once you start using it, there’s no going back to switching layouts by hand.</p>
         <div class="hero-langs">
           <p><a href="#languages"><b>17 languages</b></a> built in, and every keyboard layout you use:</p>
@@ -407,7 +407,7 @@
         <div class="controls" id="controls" hidden>
           <button type="button" class="press" id="tap"><kbd>⌥</kbd><span id="tap-label">Tap to undo or convert</span></button>
           <button type="button" class="press plain" id="replay">Replay</button>
-          <span class="hint kbd-only" id="hint">Click the message and type <b>ghbdtn rfr ltkf</b> on your keyboard, in any layout. Tap <kbd>⌥</kbd> or <kbd>Alt</kbd> on its own to undo a fix.</span>
+          <span class="hint kbd-only" id="hint">Click the message and type <b id="hint-keys">ghbdtn rfr ltkf</b> on your keyboard, in any layout. Tap <kbd>⌥</kbd> or <kbd>Alt</kbd> on its own to undo a fix.</span>
         </div>
         <div class="edits" id="edits-box">
           <span class="what">What Ambitype did</span>
@@ -440,7 +440,7 @@
       </div>
       <div class="board">
         <div class="duo">
-          <div class="caps" role="img" aria-label="Six keys with two legends each: G and П, H and Р, B and И, D and В, T and Е, N and Т">
+          <div class="caps" id="ex-caps" role="img" aria-label="The keys of привет with their letters in English and Russian: G and П, H and Р, B and И, D and В, T and Е, N and Т">
             <span class="cap2"><span class="lat">G</span><span class="cyr">П</span></span>
             <span class="cap2"><span class="lat">H</span><span class="cyr">Р</span></span>
             <span class="cap2"><span class="lat">B</span><span class="cyr">И</span></span>
@@ -449,8 +449,8 @@
             <span class="cap2"><span class="lat">N</span><span class="cyr">Т</span></span>
           </div>
           <dl class="readings">
-            <dt>English layout</dt><dd><del class="w">ghbdtn</del><span class="verdict">not English</span></dd>
-            <dt>Russian layout</dt><dd><ins class="w">привет</ins><span class="verdict">a common Russian word</span></dd>
+            <dt>English layout</dt><dd><del class="w" data-ex="typed">ghbdtn</del><span class="verdict">not English</span></dd>
+            <dt><span data-ex="name">Russian</span> layout</dt><dd><ins class="w" data-ex="word" lang="ru">привет</ins><span class="verdict">a common <span data-ex="name">Russian</span> word</span></dd>
           </dl>
         </div>
         <ul class="principles">
@@ -477,12 +477,12 @@
       <div class="fixes">
         <div class="fix">
           <h3>Wrong layout</h3>
-          <ul><li><del class="w">ghbdtn</del><span class="to">→</span><ins class="w">привет</ins></li><li><del class="w">руддщ</del><span class="to">→</span><ins class="w">hello</ins></li></ul>
+          <ul><li><del class="w" data-ex="typed">ghbdtn</del><span class="to">→</span><ins class="w" data-ex="word" lang="ru">привет</ins></li><li data-ex-row="back"><del class="w" data-ex="back-typed">руддщ</del><span class="to">→</span><ins class="w" data-ex="back">hello</ins></li></ul>
           <p>Retyped, and the layout switched, so the next words come out right too.</p>
         </div>
         <div class="fix">
           <h3>Obvious typos</h3>
-          <ul><li><del class="w">becuase</del><span class="to">→</span><ins class="w">because</ins></li><li><del class="w">сегодян</del><span class="to">→</span><ins class="w">сегодня</ins></li></ul>
+          <ul><li><del class="w">becuase</del><span class="to">→</span><ins class="w">because</ins></li><li data-ex-row="typo"><del class="w" data-ex="typo-from" lang="ru">сегодян</del><span class="to">→</span><ins class="w" data-ex="typo-to" lang="ru">сегодня</ins></li></ul>
           <p>Only when exactly one word fits. Names, slang and terms stay as typed. You can turn it off in Settings.</p>
         </div>
         <div class="fix">
@@ -514,9 +514,9 @@
       <div class="opt">
         <span class="opt-key" role="img" aria-label="The Option key"><small>option</small>⌥</span>
         <div class="tap-ex">
-          <span>Ambitype wrote</span><div><ins class="w">привет</ins></div>
-          <span>One tap of ⌥</span><div><span class="w">ghbdtn</span> <span class="muted">back as you typed it</span></div>
-          <span>Another tap</span><div><ins class="w">привет</ins> <span class="muted">converted again</span></div>
+          <span>Ambitype wrote</span><div><ins class="w" data-ex="word" lang="ru">привет</ins></div>
+          <span>One tap of ⌥</span><div><span class="w" data-ex="typed">ghbdtn</span> <span class="muted">back as you typed it</span></div>
+          <span>Another tap</span><div><ins class="w" data-ex="word" lang="ru">привет</ins> <span class="muted">converted again</span></div>
         </div>
       </div>
       <div>
@@ -668,11 +668,10 @@
   </div>
 </footer>
 
-<script src="words.js"></script>
 <script>
 (function () {
   "use strict";
-  // Everything here runs in the page and makes no network requests.
+  // Everything here runs in the page. Its only requests are for the demo's word lists, from this site.
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -680,54 +679,110 @@
   var touch = navigator.maxTouchPoints > 1;
   if (touch && !matchMedia("(pointer: fine)").matches) root.setAttribute("data-touch", "");
 
-  // ---- Two layouts, by physical key (KeyboardEvent.code), so the visitor's own layout doesn't matter.
-  var EN = {}, RU = {};
-  function keys(map, codes, plain, shifted) {
-    for (var i = 0; i < codes.length; i++) map[codes[i]] = [plain[i], shifted[i]];
-  }
-  var letterCodes = "QWERTYUIOPASDFGHJKLZXCVBNM".split("").map(function (c) { return "Key" + c; });
-  keys(EN, letterCodes, "qwertyuiopasdfghjklzxcvbnm", "QWERTYUIOPASDFGHJKLZXCVBNM");
-  keys(RU, letterCodes, "йцукенгшщзфывапролдячсмить", "ЙЦУКЕНГШЩЗФЫВАПРОЛДЯЧСМИТЬ");
-  var punct = ["BracketLeft", "BracketRight", "Semicolon", "Quote", "Comma", "Period", "Slash", "Backquote", "Minus", "Equal"];
-  keys(EN, punct, "[];',./`-=", "{}:\"<>?~_+");
-  keys(RU, punct, "хъжэбю.ё-=", "ХЪЖЭБЮ,Ё_+");
-  var digits = "1234567890".split("").map(function (d) { return "Digit" + d; });
-  keys(EN, digits, "1234567890", "!@#$%^&*()");
-  keys(RU, digits, "1234567890", "!\"№;%:?*()");
-  var LAYOUT = { en: EN, ru: RU };
-  var NAME = { en: "English", ru: "Russian" };
-  var CODE_OF = { en: {}, ru: {} };   // character → [code, shift], per layout
-  ["en", "ru"].forEach(function (l) {
-    Object.keys(LAYOUT[l]).forEach(function (code) { var m = LAYOUT[l][code]; CODE_OF[l][m[0]] = [code, false]; CODE_OF[l][m[1]] = [code, true]; });
-  });
-  var other = function (l) { return l === "en" ? "ru" : "en"; };
+  // ---- Each language with the examples of this page. Layouts are those of macOS, by physical key (KeyboardEvent.code),
+  // so the visitor's own layout doesn't matter: what each key types, plain and with Shift ("\0": nothing of its own,
+  // a dead key). "tour": a line in the language typed on the English layout, an English line typed on its layout, the
+  // language again, as the app fixes them (each one checked against the app's engine). "word": the example word, typed
+  // on the English layout; "back": an English word typed on its layout; "typo": a typo the app fixes. "fix": the typos
+  // and missing accents the demo knows. "early": from how many letters the demo switches inside a word (0: only once
+  // the word is finished).
+  var KEY_ORDER = "KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote Backslash KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal".split(" ");
+  var LANGS = {
+    en: {"name": "English", "own": "English", "keys": ["qwertyuiop[]asdfghjkl;'\\zxcvbnm,./`1234567890-=", "QWERTYUIOP{}ASDFGHJKL:\"|ZXCVBNM<>?~!@#$%^&*()_+"], "fix": {"tomorow": ["tomorrow", "obvious typo"], "becuase": ["because", "obvious typo"], "teh": ["the", "obvious typo"], "recieve": ["receive", "obvious typo"]}},
+    ru: {"name": "Russian", "own": "Русский", "keys": ["йцукенгшщзхъфывапролджэ\\ячсмитьбю.ё1234567890-=", "ЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭ/ЯЧСМИТЬБЮ,Ë!\"№;%:?*()_+"], "early": 3, "tour": ["привет как дела", "see you tomorow", "я дома"], "word": "привет", "back": "hello", "typo": ["сегодян", "сегодня"], "fix": {"сегодян": ["сегодня", "obvious typo"], "пожалуйтса": ["пожалуйста", "obvious typo"], "превет": ["привет", "obvious typo"], "спасибл": ["спасибо", "obvious typo"]}},
+    uk: {"name": "Ukrainian", "own": "Українська", "keys": ["йцукенгшщзхїфівапролджєʼячсмитьбю.ґ1234567890-=", "ЙЦУКЕНГШЩЗХЇФІВАПРОЛДЖЄ₴ЯЧСМИТЬБЮ,Ґ!\"№;%:?*()_+"], "early": 3, "tour": ["привіт як справи", "see you tomorow", "я вдома"], "word": "привіт", "back": "hello", "typo": ["сьогодін", "сьогодні"], "fix": {"сьогодін": ["сьогодні", "obvious typo"], "дякюу": ["дякую", "obvious typo"], "ласак": ["ласка", "obvious typo"], "звичанйо": ["звичайно", "obvious typo"]}},
+    bg: {"name": "Bulgarian", "own": "Български", "keys": [",уеишщксдзц;ьяаожгтнвмч(юйъэфхпрлб\u00001234567890-.", "ыУЕИШЩКСДЗЦ§ѝЯАОЖГТНВМЧ)ЮЙЪЭФХПРЛБ~!?+\"%=:/_№IV"], "early": 4, "tour": ["здравей как си", "see you tomorow", "аз съм вкъщи"], "word": "здравей", "back": "hello", "typo": ["утер", "утре"], "fix": {"утер": ["утре", "obvious typo"], "всчико": ["всичко", "obvious typo"]}},
+    de: {"name": "German", "own": "Deutsch", "keys": ["qwertzuiopü+asdfghjklöä#yxcvbnm,.-<1234567890ß\u0000", "QWERTZUIOPÜ*ASDFGHJKLÖÄ'YXCVBNM;:_>!\"§$%&/()=?\u0000"], "early": 0, "tour": ["grüß dich", "see you tomorow", "bis später"], "word": "grüß", "back": "you", "typo": ["mogren", "morgen"], "fix": {"mogren": ["morgen", "obvious typo"], "vielelicht": ["vielleicht", "obvious typo"], "danek": ["danke", "obvious typo"]}},
+    fr: {"name": "French", "own": "Français", "keys": ["azertyuiop\u0000$qsdfghjklmù\u0000wxcvbn,;:=<&é\"'(§è!çà)-", "AZERTYUIOP\u0000*QSDFGHJKLM%£WXCVBN?./+>1234567890°_"], "early": 4, "tour": ["salut ça va", "see you tomorow", "merci beaucoup"], "word": "salut", "back": "what", "typo": ["toujorus", "toujours"], "fix": {"toujorus": ["toujours", "obvious typo"], "beacoup": ["beaucoup", "obvious typo"], "mecri": ["merci", "obvious typo"], "bonjuor": ["bonjour", "obvious typo"]}},
+    es: {"name": "Spanish", "own": "Español", "keys": ["qwertyuiop\u0000+asdfghjklñ\u0000çzxcvbnm,.-<1234567890'¡", "QWERTYUIOP\u0000*ASDFGHJKLÑ\u0000ÇZXCVBNM;:_>!\"·$%&/()=?¿"], "early": 4, "tour": ["mañana nos vemos", "see you tomorow", "estoy aqui ahora"], "word": "mañana", "typo": ["garcias", "gracias"], "fix": {"garcias": ["gracias", "obvious typo"], "proque": ["porque", "obvious typo"], "ahroa": ["ahora", "obvious typo"], "aqui": ["aquí", "missing accent"], "tambien": ["también", "missing accent"], "despues": ["después", "missing accent"], "adios": ["adiós", "missing accent"]}},
+    it: {"name": "Italian", "own": "Italiano", "keys": ["qwertyuiopè+asdfghjklòàùzxcvbnm,.-<1234567890'ì", "QWERTYUIOPé*ASDFGHJKLç°§ZXCVBNM;:_>!\"£$%&/()=?^"], "early": 0, "tour": ["ci vediamo più tardi", "see you tomorow", "la citta è bella"], "word": "più", "typo": ["grazei", "grazie"], "fix": {"grazei": ["grazie", "obvious typo"], "doamni": ["domani", "obvious typo"], "citta": ["città", "missing accent"], "gia": ["già", "missing accent"]}},
+    pt: {"name": "Portuguese", "own": "Português", "keys": ["qwertyuiopº\u0000asdfghjklç\u0000\\zxcvbnm,.-<1234567890'+", "QWERTYUIOPª\u0000ASDFGHJKLÇ\u0000|ZXCVBNM;:_>!\"#$%&/()=?*"], "early": 0, "tour": ["eu faço isso", "see you tomorow", "nao sei"], "word": "faço", "typo": ["obrigdao", "obrigado"], "fix": {"obrigdao": ["obrigado", "obvious typo"], "porqeu": ["porque", "obvious typo"], "agroa": ["agora", "obvious typo"], "nao": ["não", "missing accent"], "voce": ["você", "missing accent"], "entao": ["então", "missing accent"], "tambem": ["também", "missing accent"]}},
+    pl: {"name": "Polish", "own": "Polski", "keys": ["qwertyuiop[]asdfghjkl;'\\zxcvbnm,./`1234567890-=", "QWERTYUIOP{}ASDFGHJKL:\"|ZXCVBNM<>?~!@#$%^&*()_+"], "early": 0, "tour": ["jak sie masz", "see you tomorow", "dzieki za wszystko"], "fix": {"sie": ["się", "missing accent"], "dzieki": ["dzięki", "missing accent"], "dzien": ["dzień", "missing accent"], "dziekuje": ["dziękuję", "missing accent"], "prosze": ["proszę", "missing accent"]}},
+    cs: {"name": "Czech", "own": "Čeština", "keys": ["qwertzuiopú)asdfghjklů§\u0000yxcvbnm,.-\\+ěščřžýáíé=\u0000", "QWERTZUIOP/(ASDFGHJKL\"!`YXCVBNM?:_|1234567890%\u0000"], "early": 3, "tour": ["ahoj jak se máš", "see you tomorow", "děkuji"], "word": "děkuji", "back": "you", "fix": {}},
+    tr: {"name": "Turkish", "own": "Türkçe", "keys": ["qwertyuıopğüasdfghjklşi,zxcvbnmöç.<1234567890*-", "QWERTYUIOPĞÜASDFGHJKLŞİ;ZXCVBNMÖÇ:>!'\u0000+%&/()=?_"], "early": 5, "tour": ["merhaba nasılsın", "see you tonight", "teşekkürler"], "word": "teşekkür", "back": "this", "typo": ["mehraba", "merhaba"], "fix": {"teşekürler": ["teşekkürler", "obvious typo"], "mehraba": ["merhaba", "obvious typo"]}},
+    he: {"name": "Hebrew", "own": "עברית", "keys": ["/'קראטוןםפ][שדגכעיחלךף,\\זסבהנמצתץ.\\1234567890-=", "QWERTYUIOP}{ASDFGHJKL:\"|ZXCVBNM><?|!@#$%^&*)(_+"], "early": 4, "tour": ["שלום מה נשמע", "see you tomorow", "תודה רבה"], "word": "שלום", "back": "hello", "fix": {}}
+  };
+  var ORDER = ["ru", "uk", "bg", "de", "fr", "es", "it", "pt", "pl", "cs", "tr", "he"];
 
-  // ---- Words: a few thousand frequent words per language stand in for the app's language models.
-  var lex = {};
-  ["en", "ru"].forEach(function (l) {
-    var words = new Set(((window.DEMO_WORDS || {})[l] || "").split(" ")), prefixes = new Set();
-    words.forEach(function (w) { for (var i = 1; i <= w.length; i++) prefixes.add(w.slice(0, i)); });
-    lex[l] = { words: words, prefixes: prefixes };
+  var LAYOUT = {}, CODE_OF = {}, NAME = {};   // code → [plain, shifted]; character → [code, shift]
+  Object.keys(LANGS).forEach(function (l) {
+    var plain = Array.from(LANGS[l].keys[0]), shifted = Array.from(LANGS[l].keys[1]), map = {}, rev = {};
+    KEY_ORDER.forEach(function (code, i) {
+      var a = plain[i] === "\0" ? "" : plain[i], b = shifted[i] === "\0" ? "" : shifted[i];
+      map[code] = [a, b];
+      if (a && !rev[a]) rev[a] = [code, false];
+      if (b && !rev[b]) rev[b] = [code, true];
+    });
+    LAYOUT[l] = map; CODE_OF[l] = rev; NAME[l] = LANGS[l].name;
   });
-  var LETTERS = { en: /^[a-z]+$/, ru: /^[а-яё]+$/ };
-  var TYPOS = { tomorow: "tomorrow", becuase: "because", teh: "the", recieve: "receive", definately: "definitely",
-    "сегодян": "сегодня", "пожалуйтса": "пожалуйста", "превет": "привет", "спасибл": "спасибо" };
-  function core(s) { return s.replace(/^[(«"']+/, "").replace(/[.,!?;:)»"…]+$/, "").toLowerCase(); }
-  function isWord(l, w) { return LETTERS[l].test(w) && lex[l].words.has(w); }
-  function isPrefix(l, w) { return LETTERS[l].test(w) && lex[l].prefixes.has(w); }
+  function onKeys(from, to, s) {   // s typed with the keys of layout `from`, read on layout `to`
+    return Array.from(s).map(function (ch) { var c = CODE_OF[from][ch]; return c ? LAYOUT[to][c[0]][c[1] ? 1 : 0] || ch : ch; }).join("");
+  }
+
+  // ---- The language of the examples: the visitor's own, when it's one of these and not English (?lang=xx picks one);
+  // otherwise each round of the demo takes the next language (?lang=en: all of them in turn).
+  function ownLanguage() {
+    var q = /[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search);
+    if (q) return ORDER.indexOf(q[1]) >= 0 ? q[1] : null;
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < prefs.length; i++) {
+      var c = String(prefs[i]).toLowerCase().split(/[-_]/)[0];
+      if (c === "iw") c = "he";
+      if (ORDER.indexOf(c) >= 0) return c;
+    }
+    return null;
+  }
+  var own = ownLanguage(), turn = 0;
+  function nextLanguage() { return own || ORDER[turn++ % ORDER.length]; }
+
+  // ---- Words: a few thousand frequent words per language stand in for the app's language models, loaded when needed.
+  var lex = {}, loading = {};
+  function loadWords(l, done) {
+    if (lex[l]) { if (done) done(); return; }
+    if (loading[l]) { if (done) loading[l].push(done); return; }
+    loading[l] = done ? [done] : [];
+    var s = document.createElement("script");
+    s.src = "words/" + l + ".js";
+    s.onload = s.onerror = function () {
+      var words = new Set(((window.DEMO_WORDS || {})[l] || "").split(" ")), prefixes = new Set();
+      words.forEach(function (w) { for (var i = 1; i <= w.length; i++) prefixes.add(w.slice(0, i)); });
+      lex[l] = { words: words, prefixes: prefixes };
+      var then = loading[l]; delete loading[l];
+      then.forEach(function (f) { f(); });
+    };
+    document.head.appendChild(s);
+  }
+  function withWords(ls, done) {
+    var left = ls.length;
+    ls.forEach(function (l) { loadWords(l, function () { if (--left === 0) done(); }); });
+  }
+  var LETTERS = /^\p{L}+$/u;
+  function core(s, l) {
+    s = s.replace(/^[(«"']+/, "").replace(/[.,!?;:)»"…]+$/, "");
+    return l === "tr" ? s.toLocaleLowerCase("tr") : s.toLowerCase();
+  }
+  function isWord(l, w) { return !!lex[l] && LETTERS.test(w) && lex[l].words.has(w); }
+  function isPrefix(l, w) { return !!lex[l] && LETTERS.test(w) && lex[l].prefixes.has(w); }
+  // `don't` read as don + t: English with an apostrophe stays as typed. `sp'ter` is not English: it's später.
+  function contraction(l, w) { var i = w.indexOf("'"); return i > 0 && isWord(l, w.slice(0, i)); }
+
+  // ---- The demo: English and one other language.
+  var pair = "ru";
+  var other = function (l) { return l === "en" ? pair : "en"; };
+  function fixFor(w) { return LANGS[pair].fix[w] || LANGS.en.fix[w]; }
+  function known(l, w) { return isWord(l, w) || (LETTERS.test(w) && !!fixFor(w)); }
 
   // ---- The message: finished lines, then the line being typed as words and spaces.
-  var layout = "en", done = [], line = [], edits = [], dirty = false;
-  function text(tok) {
-    if (tok.override) return tok.override;
-    return tok.keys.map(function (k) { var m = LAYOUT[k.l][k.code]; return m ? m[k.shift ? 1 : 0] : ""; }).join("");
-  }
-  function readAs(tok, l) { return core(tok.keys.map(function (k) { var m = LAYOUT[l][k.code]; return m ? m[k.shift ? 1 : 0] : ""; }).join("")); }
+  var layout = "en", done = [], line = [], edits = [];
+  function ch(k, l) { if (k.lit) return k.lit; var m = LAYOUT[l][k.code]; return m ? m[k.shift ? 1 : 0] : ""; }
+  function text(tok) { return tok.override || tok.keys.map(function (k) { return ch(k, k.l); }).join(""); }
+  function readAs(tok, l) { return core(tok.keys.map(function (k) { return ch(k, l); }).join(""), l); }
+  function lastL(tok) { return tok.keys[tok.keys.length - 1].l; }
   // A word that was fixed as a whole (a typo) becomes keys again once it is edited further.
   function materialize(tok) {
     if (!tok.override) return;
-    var l = tok.keys[tok.keys.length - 1].l;
-    tok.keys = tok.override.split("").map(function (ch) { var c = CODE_OF[l][ch]; return c && { code: c[0], shift: c[1], l: l }; }).filter(Boolean);
+    var l = lastL(tok);
+    tok.keys = Array.from(tok.override).map(function (c) { var k = CODE_OF[l][c]; return k ? { code: k[0], shift: k[1], l: l } : { lit: c, l: l }; });
     tok.override = null;
   }
   function lastWord() { for (var i = line.length - 1; i >= 0; i--) if (line[i].word) return line[i]; return null; }
@@ -752,7 +807,7 @@
     setTimeout(function () { tok.fresh = false; render(); }, 1400);
   }
 
-  // Convert a word to layout l. "early" when it happens mid-word.
+  // Convert a word to layout l.
   function convert(tok, l, why) {
     var before = text(tok);
     tok.undo = { keys: tok.keys.map(function (k) { return k.l; }), override: tok.override };
@@ -765,7 +820,7 @@
     var prev = wordBefore(tok);
     if (prev && !prev.fixed && !prev.locked && prev.keys.length === 1 && prev.keys[0].l !== l) {
       var cur = readAs(prev, prev.keys[0].l), alt = readAs(prev, l);
-      if (!isWord(prev.keys[0].l, cur) && isWord(l, alt)) {
+      if (cur !== alt && !isWord(prev.keys[0].l, cur) && isWord(l, alt)) {
         var was = text(prev);
         prev.undo = { keys: [prev.keys[0].l], override: prev.override };
         prev.keys[0].l = l; prev.fixed = true; flash(prev);
@@ -774,28 +829,33 @@
     }
   }
 
-  // While typing: from three letters on, a word that can't be the start of a word in its layout but can in the other.
+  var COUNT = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+  // While typing: a word that can't be the start of a word in its layout but can in the other.
   function checkEarly(tok) {
-    if (tok.fixed || tok.locked || tok.override || tok.keys.length < 3) return;
-    var l = tok.keys[tok.keys.length - 1].l, a = readAs(tok, l), b = readAs(tok, other(l));
-    if (a.length < 3 || a.indexOf("'") >= 0) return;
-    if (!isPrefix(l, a) && isPrefix(other(l), b)) convert(tok, other(l), "switched to " + NAME[other(l)] + " after " + tok.keys.length + " letters");
+    var from = LANGS[pair].early;
+    if (!from || tok.fixed || tok.locked || tok.override || tok.keys.length < from) return;
+    var l = lastL(tok), a = readAs(tok, l), b = readAs(tok, other(l));
+    if (a === b || a.length < from || contraction(l, a)) return;
+    if (!isPrefix(l, a) && isPrefix(other(l), b)) {
+      convert(tok, other(l), "switched to " + NAME[other(l)] + " after " + (COUNT[tok.keys.length] || tok.keys.length) + " letters");
+    }
   }
-  // When the word ends: the layout, then an obvious typo.
+  // When the word ends: the layout, then an obvious typo or a missing accent.
   function checkEnd(tok) {
     if (!tok || tok.locked || tok.override) return;
-    var l = tok.keys[tok.keys.length - 1].l;
+    var l = lastL(tok);
     if (!tok.fixed && tok.keys.length > 1) {
       var a = readAs(tok, l), b = readAs(tok, other(l));
-      if (a.indexOf("'") < 0 && !isWord(l, a) && isWord(other(l), b)) { convert(tok, other(l), "switched to " + NAME[other(l)]); l = other(l); }
+      if (a !== b && !contraction(l, a) && !known(l, a) && known(other(l), b)) { convert(tok, other(l), "switched to " + NAME[other(l)]); l = other(l); }
     }
-    var w = readAs(tok, l), fix = TYPOS[w];
-    if (fix && !isWord(l, w)) {
-      var before = text(tok), out = /^\p{Lu}/u.test(before) ? fix[0].toUpperCase() + fix.slice(1) : fix;
+    var w = readAs(tok, l), fix = fixFor(w);
+    if (fix) {
+      var before = text(tok), out = /^\p{Lu}/u.test(before) ? fix[0][0].toUpperCase() + fix[0].slice(1) : fix[0];
+      var at = core(before, l) === w ? before.toLowerCase().indexOf(w) : -1;   // keep the punctuation around it
       tok.undo = { keys: tok.keys.map(function (k) { return k.l; }), override: tok.override };
-      tok.override = before.replace(new RegExp(w, "i"), out);
+      tok.override = at >= 0 ? before.slice(0, at) + out + before.slice(at + w.length) : out;
       tok.fixed = true; flash(tok);
-      note(before, tok.override, "obvious typo");
+      note(before, tok.override, fix[1]);
     }
   }
 
@@ -808,12 +868,13 @@
       tok.keys.forEach(function (k, i) { k.l = tok.undo.keys[i]; });
       tok.override = tok.undo.override;
       tok.fixed = false; tok.locked = true; tok.undo = null;
-      setLayout(tok.keys[tok.keys.length - 1].l);
+      setLayout(lastL(tok));
       flash(tok);
       note(before, text(tok), "⌥: back as typed");
     } else {
+      var l = other(lastL(tok));
+      if (readAs(tok, l) === readAs(tok, lastL(tok)) && !tok.override) return;
       tok.override = null;
-      var l = other(tok.keys[tok.keys.length - 1].l);
       tok.keys.forEach(function (k) { k.l = l; });
       tok.locked = true; tok.fixed = false;
       setLayout(l);
@@ -825,7 +886,8 @@
 
   var pauseTimer = null;
   function type(code, shift) {
-    if (!LAYOUT[layout][code]) return false;
+    var m = LAYOUT[layout][code];
+    if (!m || !m[shift ? 1 : 0]) return false;
     var tok = line[line.length - 1];
     if (!tok || !tok.word) { tok = { word: true, keys: [] }; line.push(tok); }
     materialize(tok);
@@ -860,7 +922,7 @@
   var doc = document.getElementById("doc");
   function lineNode(toks, withCaret) {
     var row = document.createElement("div");
-    row.className = "ln";
+    row.className = "ln"; row.dir = "auto";
     toks.forEach(function (tok) {
       if (tok.space) { row.append(" "); return; }
       var s = document.createElement("span");
@@ -881,8 +943,8 @@
     var items = edits.map(function (e) {
       var li = document.createElement("li"), d = document.createElement("del"), t = document.createElement("span"),
           n = document.createElement("ins"), w = document.createElement("span");
-      d.className = "w"; d.textContent = e.from; t.className = "to"; t.textContent = "→";
-      n.className = "w"; n.textContent = e.to; w.className = "note"; w.textContent = e.what;
+      d.className = "w"; d.textContent = e.from; d.dir = "auto"; t.className = "to"; t.textContent = "→";
+      n.className = "w"; n.textContent = e.to; n.dir = "auto"; w.className = "note"; w.textContent = e.what;
       li.append(d, t, n, w);
       return li;
     });
@@ -894,37 +956,83 @@
     render(); renderEdits();
   }
 
+  // ---- The examples elsewhere on the page follow the demo's language. A language without a layout of its own
+  // (Polish types on the English one) leaves them in Russian.
+  var hintKeys = document.getElementById("hint-keys");
+  function setExamples(l) {
+    var x = LANGS[l].word ? l : "ru", d = LANGS[x], typed = onKeys(x, "en", d.word);
+    hintKeys.textContent = onKeys(l, "en", LANGS[l].tour[0]);
+    document.querySelectorAll("[data-ex]").forEach(function (el) {
+      var what = el.getAttribute("data-ex"), row = el.closest("[data-ex-row]");
+      if (row) row.hidden = !(row.getAttribute("data-ex-row") === "back" ? d.back : d.typo);
+      if (what === "typed") el.textContent = typed;
+      else if (what === "word") { el.textContent = d.word; el.lang = x; el.dir = "auto"; }
+      else if (what === "name") el.textContent = d.name;
+      else if (what === "back-typed" && d.back) { el.textContent = onKeys("en", x, d.back); el.dir = "auto"; }
+      else if (what === "back" && d.back) el.textContent = d.back;
+      else if (what === "typo-from" && d.typo) { el.textContent = d.typo[0]; el.lang = x; el.dir = "auto"; }
+      else if (what === "typo-to" && d.typo) { el.textContent = d.typo[1]; el.lang = x; el.dir = "auto"; }
+    });
+    var caps = document.getElementById("ex-caps"), said = [];
+    caps.replaceChildren.apply(caps, Array.from(d.word).map(function (c) {
+      var k = CODE_OF[x][c], lat = LAYOUT.en[k[0]][0].toUpperCase(), mine = c.toLocaleUpperCase(x);
+      if (Array.from(mine).length !== 1) mine = c;   // ß stays ß, not SS
+      var cap = document.createElement("span"), a = document.createElement("span");
+      cap.className = "cap2"; a.className = "lat"; a.textContent = lat; cap.append(a);
+      if (mine !== lat) { var b = document.createElement("span"); b.className = "cyr"; b.lang = x; b.textContent = mine; cap.append(b); }
+      said.push(mine !== lat ? lat + " and " + mine : lat);
+      return cap;
+    }));
+    caps.setAttribute("aria-label", "The keys of " + d.word + " with their letters in English and " + d.name + ": " + said.join(", "));
+  }
+
   // ---- The tour: the same engine, fed the keys a person would press. They start on the English layout.
-  function keysFor(s) {
+  function keysFor(lines, x) {
     var out = [];
-    s.split("").forEach(function (ch) {
-      if (ch === " ") out.push({ space: true });
-      else if (ch === "\n") out.push({ enter: true });
-      else if (ch === "~") out.push({ wait: 900 });          // a pause in typing: obvious typos are fixed then
-      else out.push({ code: CODE_OF.en[ch][0], shift: CODE_OF.en[ch][1] });
+    lines.forEach(function (s, i) {
+      var l = i % 2 ? "en" : x;
+      if (i) out.push({ enter: true });
+      Array.from(s).forEach(function (c) {
+        if (c === " ") { out.push({ space: true }); return; }
+        var k = CODE_OF[l][c];
+        if (k) out.push({ code: k[0], shift: k[1] });
+      });
     });
     return out;
   }
-  // "привет как дела" typed on English; "see you tomorow" typed on Russian; "я дома" typed on English.
-  var script = keysFor("ghbdtn rfr ltkf\nsee you tomorow~\nz ljvf");
-  var tourTimer = null, step = 0, touring = false;
+  var script = [], tourTimer = null, step = 0, touring = false, onScreen = true;
+  // The tour waits while the message is out of sight, so the examples never change under the reader's eyes.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; }).observe(doc);
+  }
+  function usePair(l) { pair = l; script = keysFor(LANGS[l].tour, l); setExamples(l); }
   function play(ev) {
     if (ev.space) space(); else if (ev.enter) enter(); else if (ev.code) type(ev.code, ev.shift);
-    if (ev.wait) { checkEnd(lastWord()); }
     render();
   }
+  function idle() { return document.hidden || !onScreen; }
   function tick() {
     if (!touring) return;
-    if (document.hidden) { tourTimer = setTimeout(tick, 500); return; }
+    if (idle()) { tourTimer = setTimeout(tick, 500); return; }
     if (step >= script.length) {
       checkEnd(lastWord()); render();
-      tourTimer = setTimeout(function () { reset(); step = 0; tick(); }, 4000);
+      tourTimer = setTimeout(nextRound, 4000);
       return;
     }
     var ev = script[step++];
     play(ev);
-    var delay = ev.wait || (ev.enter ? 650 : ev.space ? 160 : 95 + Math.random() * 70);
+    var delay = ev.enter ? 650 : ev.space ? 160 : 95 + Math.random() * 70;
     tourTimer = setTimeout(tick, delay);
+  }
+  function nextRound() {
+    if (!touring) return;
+    if (idle()) { tourTimer = setTimeout(nextRound, 500); return; }
+    var l = nextLanguage();
+    withWords(["en", l], function () {
+      if (!touring) return;
+      usePair(l); reset(); step = 0; tick();
+      if (!own) loadWords(ORDER[turn % ORDER.length]);   // the next round's words, ahead of time
+    });
   }
   function startTour() {
     reset(); step = 0;
@@ -944,7 +1052,7 @@
     takenOver = true; stopTour(); reset();
     editsBox.setAttribute("aria-live", "polite");   // only for what the visitor does, not for the looping tour
     var p = document.createElement("span");
-    p.className = "placeholder"; p.textContent = "Type ghbdtn rfr ltkf…";
+    p.className = "placeholder"; p.textContent = "Type " + hintKeys.textContent + "…";
     doc.firstChild.append(p);
   }
   // Phones and tablets have no physical keys to read, so there the message only plays the tour.
@@ -956,12 +1064,13 @@
     optClean = false;
     if (e.metaKey || e.ctrlKey || e.altKey || e.key === "Tab") return;
     takeOver();
-    var handled = true;
+    var changed = true, handled = true;
     if (e.key === " ") space();
     else if (e.key === "Enter") enter();
     else if (e.key === "Backspace") backspace();
-    else handled = type(e.code, e.shiftKey);
-    if (handled) { e.preventDefault(); render(); }
+    else handled = (changed = type(e.code, e.shiftKey)) || e.key.length === 1;   // a key with no character here does nothing
+    if (handled) e.preventDefault();
+    if (changed) render();
   });
   doc.addEventListener("keyup", function (e) {
     if (e.key !== "Alt") return;
@@ -976,7 +1085,12 @@
   document.getElementById("replay").addEventListener("click", function () { takenOver = false; startTour(); });
 
   document.getElementById("controls").hidden = false;
-  startTour();
+  var first = nextLanguage();
+  usePair(first);
+  withWords(["en", first], function () {
+    if (!takenOver) startTour();
+    if (!own) loadWords(ORDER[turn % ORDER.length]);
+  });
 })();
 </script>
 </body>
