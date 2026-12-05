@@ -29,6 +29,14 @@
   a { color: var(--link); text-underline-offset: .18em; }
   code { font: 15px ui-monospace, "SF Mono", Menlo, monospace; }
   .lead { font-size: 19px; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 20px; }
+  /* The WiseRelay credit, as on our other sites: "wiserelay." in white, "ca" in red.
+     On a light page white would vanish, so there "wiserelay." takes the page's ink. */
+  .wiserelay-credit { color: inherit; text-decoration: none; white-space: nowrap; }
+  .wiserelay-credit:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wiserelay-credit-name { color: var(--ink); }
+  .wiserelay-credit-tld { color: #f00; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wiserelay-credit-name { color: #fff; } }
+  :root[data-theme="dark"] .wiserelay-credit-name { color: #fff; }
   nav { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
 </style>
 </head>
@@ -66,7 +74,7 @@
   <h2>Questions</h2>
   <p>Ask on <a href="https://github.com/nauroman/ambitype-site/issues">GitHub</a>.</p>
 
-  <nav><a href="./">Ambitype</a> · <a href="https://github.com/nauroman/ambitype-site/issues">Questions</a> · Made with <a href="https://wiserelay.ca">wiserelay.ca</a></nav>
+  <nav><a href="./">Ambitype</a> · <a href="https://github.com/nauroman/ambitype-site/issues">Questions</a> · <a class="wiserelay-credit" href="https://wiserelay.ca/" target="_blank" rel="noopener noreferrer" aria-label="Build by wiserelay.ca (opens in a new tab)">Build by <span class="wiserelay-credit-name">wiserelay.</span><span class="wiserelay-credit-tld">ca</span></a></nav>
 </main>
 </body>
 </html>
