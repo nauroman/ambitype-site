@@ -16,7 +16,8 @@ the Mac releases and the questions: [ask one in Issues](https://github.com/nauro
 - `docs/words/<language>.js`: frequent words for the live demo on the page, one file per language, loaded when the
   demo needs it, from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (Hermit Dave, OpenSubtitles 2018),
   CC BY-SA 4.0. The demo shows the visitor's own language (the first one the browser lists that Ambitype has, other
-  than English) next to English; otherwise each round takes the next language. `?lang=de` picks one.
+  than English) next to English; otherwise each round takes the next language. `?lang=de` picks one, `?lang=en`
+  shows them all in turn.
 
 The page links to `releases/latest/download/Ambitype.pkg`, so every release attaches its installer under that
 name and the links never change. The app's source is private; its `mac/scripts/build-installer.sh` builds the

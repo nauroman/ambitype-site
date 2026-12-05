@@ -680,8 +680,8 @@
   if (touch && !matchMedia("(pointer: fine)").matches) root.setAttribute("data-touch", "");
 
   // ---- Each language with the examples of this page. Layouts are those of macOS, by physical key (KeyboardEvent.code),
-  // so the visitor's own layout doesn't matter: what each key types, plain and with Shift ("\0": nothing of its own,
-  // a dead key). "tour": a line in the language typed on the English layout, an English line typed on its layout, the
+  // so the visitor's own layout doesn't matter: what each key types, plain and with Shift ("\0": nothing of its own).
+  // "dead": a key that accents the next letter (the Greek tonos), and what it makes of each one (" ": the accent alone). "tour": a line in the language typed on the English layout, an English line typed on its layout, the
   // language again, as the app fixes them (each one checked against the app's engine). "word": the example word, typed
   // on the English layout; "back": an English word typed on its layout; "typo": a typo the app fixes. "fix": the typos
   // and missing accents the demo knows. "early": from how many letters the demo switches inside a word (0: only once
@@ -692,32 +692,60 @@
     ru: {"name": "Russian", "own": "Русский", "keys": ["йцукенгшщзхъфывапролджэ\\ячсмитьбю.ё1234567890-=", "ЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭ/ЯЧСМИТЬБЮ,Ë!\"№;%:?*()_+"], "early": 3, "tour": ["привет как дела", "see you tomorow", "я дома"], "word": "привет", "back": "hello", "typo": ["сегодян", "сегодня"], "fix": {"сегодян": ["сегодня", "obvious typo"], "пожалуйтса": ["пожалуйста", "obvious typo"], "превет": ["привет", "obvious typo"], "спасибл": ["спасибо", "obvious typo"]}},
     uk: {"name": "Ukrainian", "own": "Українська", "keys": ["йцукенгшщзхїфівапролджєʼячсмитьбю.ґ1234567890-=", "ЙЦУКЕНГШЩЗХЇФІВАПРОЛДЖЄ₴ЯЧСМИТЬБЮ,Ґ!\"№;%:?*()_+"], "early": 3, "tour": ["привіт як справи", "see you tomorow", "я вдома"], "word": "привіт", "back": "hello", "typo": ["сьогодін", "сьогодні"], "fix": {"сьогодін": ["сьогодні", "obvious typo"], "дякюу": ["дякую", "obvious typo"], "ласак": ["ласка", "obvious typo"], "звичанйо": ["звичайно", "obvious typo"]}},
     bg: {"name": "Bulgarian", "own": "Български", "keys": [",уеишщксдзц;ьяаожгтнвмч(юйъэфхпрлб\u00001234567890-.", "ыУЕИШЩКСДЗЦ§ѝЯАОЖГТНВМЧ)ЮЙЪЭФХПРЛБ~!?+\"%=:/_№IV"], "early": 4, "tour": ["здравей как си", "see you tomorow", "аз съм вкъщи"], "word": "здравей", "back": "hello", "typo": ["утер", "утре"], "fix": {"утер": ["утре", "obvious typo"], "всчико": ["всичко", "obvious typo"]}},
+    mk: {"name": "Macedonian", "own": "Македонски", "keys": ["љњертѕуиопшѓасдфгхјклчќжзџцвбнм,./ѝ1234567890-=", "ЉЊЕРТSУИОПШЃАСДФГХЈКЛЧЌЖЗЏЦВБНМ;:?Ѝ!„“'%‚‘*()_+"], "early": 0, "tour": ["што правиш", "see you tomorow", "ќе се видиме утре"], "word": "што", "back": "hello", "typo": ["благодрам", "благодарам"], "fix": {"благодрам": ["благодарам", "obvious typo"]}},
     de: {"name": "German", "own": "Deutsch", "keys": ["qwertzuiopü+asdfghjklöä#yxcvbnm,.-<1234567890ß\u0000", "QWERTZUIOPÜ*ASDFGHJKLÖÄ'YXCVBNM;:_>!\"§$%&/()=?\u0000"], "early": 0, "tour": ["grüß dich", "see you tomorow", "bis später"], "word": "grüß", "back": "you", "typo": ["mogren", "morgen"], "fix": {"mogren": ["morgen", "obvious typo"], "vielelicht": ["vielleicht", "obvious typo"], "danek": ["danke", "obvious typo"]}},
     fr: {"name": "French", "own": "Français", "keys": ["azertyuiop\u0000$qsdfghjklmù\u0000wxcvbn,;:=<&é\"'(§è!çà)-", "AZERTYUIOP\u0000*QSDFGHJKLM%£WXCVBN?./+>1234567890°_"], "early": 4, "tour": ["salut ça va", "see you tomorow", "merci beaucoup"], "word": "salut", "back": "what", "typo": ["toujorus", "toujours"], "fix": {"toujorus": ["toujours", "obvious typo"], "beacoup": ["beaucoup", "obvious typo"], "mecri": ["merci", "obvious typo"], "bonjuor": ["bonjour", "obvious typo"]}},
     es: {"name": "Spanish", "own": "Español", "keys": ["qwertyuiop\u0000+asdfghjklñ\u0000çzxcvbnm,.-<1234567890'¡", "QWERTYUIOP\u0000*ASDFGHJKLÑ\u0000ÇZXCVBNM;:_>!\"·$%&/()=?¿"], "early": 4, "tour": ["mañana nos vemos", "see you tomorow", "estoy aqui ahora"], "word": "mañana", "typo": ["garcias", "gracias"], "fix": {"garcias": ["gracias", "obvious typo"], "proque": ["porque", "obvious typo"], "ahroa": ["ahora", "obvious typo"], "aqui": ["aquí", "missing accent"], "tambien": ["también", "missing accent"], "despues": ["después", "missing accent"], "adios": ["adiós", "missing accent"]}},
     it: {"name": "Italian", "own": "Italiano", "keys": ["qwertyuiopè+asdfghjklòàùzxcvbnm,.-<1234567890'ì", "QWERTYUIOPé*ASDFGHJKLç°§ZXCVBNM;:_>!\"£$%&/()=?^"], "early": 0, "tour": ["ci vediamo più tardi", "see you tomorow", "la citta è bella"], "word": "più", "typo": ["grazei", "grazie"], "fix": {"grazei": ["grazie", "obvious typo"], "doamni": ["domani", "obvious typo"], "citta": ["città", "missing accent"], "gia": ["già", "missing accent"]}},
     pt: {"name": "Portuguese", "own": "Português", "keys": ["qwertyuiopº\u0000asdfghjklç\u0000\\zxcvbnm,.-<1234567890'+", "QWERTYUIOPª\u0000ASDFGHJKLÇ\u0000|ZXCVBNM;:_>!\"#$%&/()=?*"], "early": 0, "tour": ["eu faço isso", "see you tomorow", "nao sei"], "word": "faço", "typo": ["obrigdao", "obrigado"], "fix": {"obrigdao": ["obrigado", "obvious typo"], "porqeu": ["porque", "obvious typo"], "agroa": ["agora", "obvious typo"], "nao": ["não", "missing accent"], "voce": ["você", "missing accent"], "entao": ["então", "missing accent"], "tambem": ["também", "missing accent"]}},
-    pl: {"name": "Polish", "own": "Polski", "keys": ["qwertyuiop[]asdfghjkl;'\\zxcvbnm,./`1234567890-=", "QWERTYUIOP{}ASDFGHJKL:\"|ZXCVBNM<>?~!@#$%^&*()_+"], "early": 0, "tour": ["jak sie masz", "see you tomorow", "dzieki za wszystko"], "fix": {"sie": ["się", "missing accent"], "dzieki": ["dzięki", "missing accent"], "dzien": ["dzień", "missing accent"], "dziekuje": ["dziękuję", "missing accent"], "prosze": ["proszę", "missing accent"]}},
-    cs: {"name": "Czech", "own": "Čeština", "keys": ["qwertzuiopú)asdfghjklů§\u0000yxcvbnm,.-\\+ěščřžýáíé=\u0000", "QWERTZUIOP/(ASDFGHJKL\"!`YXCVBNM?:_|1234567890%\u0000"], "early": 3, "tour": ["ahoj jak se máš", "see you tomorow", "děkuji"], "word": "děkuji", "back": "you", "fix": {}},
+    pl: {"name": "Polish", "own": "Polski", "keys": ["qwertyuiop[]asdfghjkl;'\\zxcvbnm,./`1234567890-=", "QWERTYUIOP{}ASDFGHJKL:\"|ZXCVBNM<>?~!@#$%^&*()_+"], "early": 0, "tour": ["jak sie masz", "see you tomorow", "dzieki za wszystko"], "typo": ["dzsiaj", "dzisiaj"], "fix": {"dzsiaj": ["dzisiaj", "obvious typo"], "prosez": ["proszę", "obvious typo"], "sie": ["się", "missing accent"], "dzieki": ["dzięki", "missing accent"], "dzien": ["dzień", "missing accent"], "dziekuje": ["dziękuję", "missing accent"], "prosze": ["proszę", "missing accent"]}},
+    cs: {"name": "Czech", "own": "Čeština", "keys": ["qwertzuiopú)asdfghjklů§\u0000yxcvbnm,.-\\+ěščřžýáíé=\u0000", "QWERTZUIOP/(ASDFGHJKL\"!`YXCVBNM?:_|1234567890%\u0000"], "early": 3, "tour": ["ahoj jak se máš", "see you tomorow", "děkuji"], "word": "děkuji", "back": "you", "typo": ["dnseka", "dneska"], "fix": {"dnseka": ["dneska", "obvious typo"]}},
     tr: {"name": "Turkish", "own": "Türkçe", "keys": ["qwertyuıopğüasdfghjklşi,zxcvbnmöç.<1234567890*-", "QWERTYUIOPĞÜASDFGHJKLŞİ;ZXCVBNMÖÇ:>!'\u0000+%&/()=?_"], "early": 5, "tour": ["merhaba nasılsın", "see you tonight", "teşekkürler"], "word": "teşekkür", "back": "this", "typo": ["mehraba", "merhaba"], "fix": {"teşekürler": ["teşekkürler", "obvious typo"], "mehraba": ["merhaba", "obvious typo"]}},
-    he: {"name": "Hebrew", "own": "עברית", "keys": ["/'קראטוןםפ][שדגכעיחלךף,\\זסבהנמצתץ.\\1234567890-=", "QWERTYUIOP}{ASDFGHJKL:\"|ZXCVBNM><?|!@#$%^&*)(_+"], "early": 4, "tour": ["שלום מה נשמע", "see you tomorow", "תודה רבה"], "word": "שלום", "back": "hello", "fix": {}}
+    he: {"name": "Hebrew", "own": "עברית", "keys": ["/'קראטוןםפ][שדגכעיחלךף,\\זסבהנמצתץ.\\1234567890-=", "QWERTYUIOP}{ASDFGHJKL:\"|ZXCVBNM><?|!@#$%^&*)(_+"], "early": 4, "tour": ["שלום מה נשמע", "see you tomorow", "תודה רבה"], "word": "שלום", "back": "hello", "typo": ["תדוה", "תודה"], "fix": {"תדוה": ["תודה", "obvious typo"], "בבקשע": ["בבקשה", "obvious typo"]}},
+    el: {"name": "Greek", "own": "Ελληνικά", "keys": [";ςερτυθιοπ[]ασδφγηξκλ\u0000'\\ζχψωβνμ,./`1234567890-=", ":\u0000ΕΡΤΥΘΙΟΠ{}ΑΣΔΦΓΗΞΚΛ\u0000\"|ΖΧΨΩΒΝΜ<>?~!@#$%^&*()_+"], "early": 7, "tour": ["καλημέρα τι κάνεις", "see you tomorow", "ευχαριστώ πολύ"], "word": "καλημέρα", "back": "hello", "dead": {"Semicolon": {" ": "΄", "α": "ά", "ε": "έ", "η": "ή", "ι": "ί", "ο": "ό", "υ": "ύ", "ω": "ώ", "Α": "Ά", "Ε": "Έ", "Η": "Ή", "Ι": "Ί", "Ο": "Ό", "Υ": "Ύ", "Ω": "Ώ"}}, "fix": {}},
+    ar: {"name": "Arabic", "own": "العربية", "keys": ["ضصثقفغعهخحجةشسيبلاتنمك؛\\ظطذدزرو،./ـ١٢٣٤٥٦٧٨٩٠-=", "ًٌٍَُِّْ][}{»«ى\u0000\u0000آ\u0000٫٬:\"|'\u0000ئءأإؤ><؟\u0000!@#$٪^&*)(ـ+"], "early": 4, "tour": ["مرحبا كيف حالك", "see you tomorow", "شكرا جزيلا"], "word": "مرحبا", "back": "hello", "typo": ["شكار", "شكرا"], "fix": {"شكار": ["شكرا", "obvious typo"]}},
+    fa: {"name": "Persian", "own": "فارسی", "keys": ["ضصثقفغعهخحجچشسیبلاتنمکگ\\ظطزرذدپو./‍۱۲۳۴۵۶۷۸۹۰-=", "ًٌٍَُِّْ][}{ؤئيإأآة»«:؛|كٓژٰ‌ٔء<>؟÷!٬٫﷼٪×،*)(ـ+"], "early": 4, "tour": ["سلام حالت چطوره", "see you tomorow", "خیلی ممنون"], "word": "سلام", "back": "hello", "typo": ["خیلب", "خیلی"], "fix": {"خیلب": ["خیلی", "obvious typo"]}}
   };
-  var ORDER = ["ru", "uk", "bg", "de", "fr", "es", "it", "pt", "pl", "cs", "tr", "he"];
+  var ORDER = ["ru", "uk", "bg", "mk", "de", "fr", "es", "it", "pt", "pl", "cs", "tr", "el", "he", "ar", "fa"];
 
-  var LAYOUT = {}, CODE_OF = {}, NAME = {};   // code → [plain, shifted]; character → [code, shift]
+  var LAYOUT = {}, KEYS_OF = {}, NAME = {};   // code → [plain, shifted]; character → the keys that type it
   Object.keys(LANGS).forEach(function (l) {
-    var plain = Array.from(LANGS[l].keys[0]), shifted = Array.from(LANGS[l].keys[1]), map = {}, rev = {};
+    var plain = Array.from(LANGS[l].keys[0]), shifted = Array.from(LANGS[l].keys[1]), map = {}, rev = {}, dead = LANGS[l].dead || {};
     KEY_ORDER.forEach(function (code, i) {
       var a = plain[i] === "\0" ? "" : plain[i], b = shifted[i] === "\0" ? "" : shifted[i];
       map[code] = [a, b];
-      if (a && !rev[a]) rev[a] = [code, false];
-      if (b && !rev[b]) rev[b] = [code, true];
+      if (a && !rev[a]) rev[a] = [{ code: code, shift: false }];
+      if (b && !rev[b]) rev[b] = [{ code: code, shift: true }];
     });
-    LAYOUT[l] = map; CODE_OF[l] = rev; NAME[l] = LANGS[l].name;
+    Object.keys(dead).forEach(function (code) {
+      Object.keys(dead[code]).forEach(function (base) {
+        var made = dead[code][base];
+        if (base !== " " && rev[base] && !rev[made]) rev[made] = [{ code: code, shift: false }].concat(rev[base]);
+      });
+    });
+    LAYOUT[l] = map; KEYS_OF[l] = rev; NAME[l] = LANGS[l].name;
   });
-  function onKeys(from, to, s) {   // s typed with the keys of layout `from`, read on layout `to`
-    return Array.from(s).map(function (ch) { var c = CODE_OF[from][ch]; return c ? LAYOUT[to][c[0]][c[1] ? 1 : 0] || ch : ch; }).join("");
+  function keysOf(l, s) {   // the keys that type s on layout l; a character it has no key for stays as it is
+    var out = [];
+    Array.from(s).forEach(function (c) {
+      (KEYS_OF[l][c] || [{ lit: c }]).forEach(function (k) { out.push(k.lit ? { lit: k.lit } : { code: k.code, shift: k.shift }); });
+    });
+    return out;
   }
+  function deadKey(l, k) { return !k.lit && !k.shift && LANGS[l].dead && LANGS[l].dead[k.code]; }
+  // What keys type, each read on layout at(key): a dead key types nothing and accents the next letter.
+  function spell(keys, at) {
+    var out = "", accent = null;
+    keys.forEach(function (k) {
+      var l = at(k), d = deadKey(l, k);
+      if (d) { accent = d; return; }
+      var m = !k.lit && LAYOUT[l][k.code], c = k.lit || (m ? m[k.shift ? 1 : 0] : "");
+      if (accent) { c = accent[c] || c; accent = null; }
+      out += c;
+    });
+    return out;
+  }
+  function onKeys(from, to, s) { return spell(keysOf(from, s), function () { return to; }); }   // s typed on `from`, read on `to`
 
   // ---- The language of the examples: the visitor's own, when it's one of these and not English (?lang=xx picks one);
   // otherwise each round of the demo takes the next language (?lang=en: all of them in turn).
@@ -774,15 +802,14 @@
 
   // ---- The message: finished lines, then the line being typed as words and spaces.
   var layout = "en", done = [], line = [], edits = [];
-  function ch(k, l) { if (k.lit) return k.lit; var m = LAYOUT[l][k.code]; return m ? m[k.shift ? 1 : 0] : ""; }
-  function text(tok) { return tok.override || tok.keys.map(function (k) { return ch(k, k.l); }).join(""); }
-  function readAs(tok, l) { return core(tok.keys.map(function (k) { return ch(k, l); }).join(""), l); }
+  function text(tok) { return tok.override || spell(tok.keys, function (k) { return k.l; }); }
+  function readAs(tok, l) { return core(spell(tok.keys, function () { return l; }), l); }
   function lastL(tok) { return tok.keys[tok.keys.length - 1].l; }
   // A word that was fixed as a whole (a typo) becomes keys again once it is edited further.
   function materialize(tok) {
     if (!tok.override) return;
     var l = lastL(tok);
-    tok.keys = Array.from(tok.override).map(function (c) { var k = CODE_OF[l][c]; return k ? { code: k[0], shift: k[1], l: l } : { lit: c, l: l }; });
+    tok.keys = keysOf(l, tok.override).map(function (k) { k.l = l; return k; });
     tok.override = null;
   }
   function lastWord() { for (var i = line.length - 1; i >= 0; i--) if (line[i].word) return line[i]; return null; }
@@ -837,7 +864,8 @@
     var l = lastL(tok), a = readAs(tok, l), b = readAs(tok, other(l));
     if (a === b || a.length < from || contraction(l, a)) return;
     if (!isPrefix(l, a) && isPrefix(other(l), b)) {
-      convert(tok, other(l), "switched to " + NAME[other(l)] + " after " + (COUNT[tok.keys.length] || tok.keys.length) + " letters");
+      var n = Array.from(b).length;
+      convert(tok, other(l), "switched to " + NAME[other(l)] + " after " + (COUNT[n] || n) + " letters");
     }
   }
   // When the word ends: the layout, then an obvious typo or a missing accent.
@@ -887,7 +915,7 @@
   var pauseTimer = null;
   function type(code, shift) {
     var m = LAYOUT[layout][code];
-    if (!m || !m[shift ? 1 : 0]) return false;
+    if (!m || !(m[shift ? 1 : 0] || deadKey(layout, { code: code, shift: shift }))) return false;
     var tok = line[line.length - 1];
     if (!tok || !tok.word) { tok = { word: true, keys: [] }; line.push(tok); }
     materialize(tok);
@@ -974,8 +1002,9 @@
       else if (what === "typo-to" && d.typo) { el.textContent = d.typo[1]; el.lang = x; el.dir = "auto"; }
     });
     var caps = document.getElementById("ex-caps"), said = [];
-    caps.replaceChildren.apply(caps, Array.from(d.word).map(function (c) {
-      var k = CODE_OF[x][c], lat = LAYOUT.en[k[0]][0].toUpperCase(), mine = c.toLocaleUpperCase(x);
+    caps.replaceChildren.apply(caps, keysOf(x, d.word).map(function (k) {
+      var dead = deadKey(x, k), c = dead ? dead[" "] : LAYOUT[x][k.code][k.shift ? 1 : 0];
+      var lat = LAYOUT.en[k.code][0].toUpperCase(), mine = c.toLocaleUpperCase(x);
       if (Array.from(mine).length !== 1) mine = c;   // ß stays ß, not SS
       var cap = document.createElement("span"), a = document.createElement("span");
       cap.className = "cap2"; a.className = "lat"; a.textContent = lat; cap.append(a);
@@ -992,10 +1021,9 @@
     lines.forEach(function (s, i) {
       var l = i % 2 ? "en" : x;
       if (i) out.push({ enter: true });
-      Array.from(s).forEach(function (c) {
-        if (c === " ") { out.push({ space: true }); return; }
-        var k = CODE_OF[l][c];
-        if (k) out.push({ code: k[0], shift: k[1] });
+      keysOf(l, s).forEach(function (k) {
+        if (k.lit === " ") out.push({ space: true });
+        else if (!k.lit) out.push(k);
       });
     });
     return out;
