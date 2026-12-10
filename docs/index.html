@@ -150,6 +150,8 @@
   .menubar { display: flex; align-items: center; justify-content: flex-end; gap: var(--s4); height: 28px; padding: 0 var(--s4);
     background: color-mix(in srgb, var(--paper) 70%, var(--sheet)); border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); }
   .menubar .mb-hint { margin-right: auto; font-size: 12px; }
+  /* Ambitype's menu bar icon: the app icon in one colour, the keycap's wall fainter, its legends cut out. */
+  .menubar .mb-icon { width: 15px; height: 15px; fill: currentColor; color: var(--ink); }
   .layout-label { display: inline-grid; place-items: center; min-width: 30px; height: 20px; padding: 0 6px; border-radius: 5px;
     font: 600 12px/1 var(--mono); color: var(--ink); transition: background .25s var(--ease), color .25s var(--ease); }
   .layout-label.flip { background: var(--caret); color: #fff; }
@@ -397,7 +399,7 @@
 
       <div class="desk">
         <div class="demo">
-          <div class="menubar"><span class="mb-hint">Menu bar</span><span>Ambitype</span><span class="layout-label" id="layout-label" title="The current layout, as Ambitype shows it in the menu bar">EN</span></div>
+          <div class="menubar"><span class="mb-hint">Menu bar</span><svg class="mb-icon" viewBox="0 0 466 466" role="img" aria-label="Ambitype"><title>Ambitype</title><path opacity=".45" d="M52 434H414C445 434 466 412 466 381V413C466 443 444 466 413 466H53C22 466 0 443 0 413V381C0 412 21 434 52 434Z"/><path fill-rule="evenodd" d="M60 0H406C440 0 466 26 466 60V381C466 412 445 434 414 434H52C21 434 0 412 0 381V60C0 26 26 0 60 0ZM124 64H169Q171 64 172 66L234 225Q234.6 227 232.4 227H192.5Q191 227 190.5 225.5L179 193H114.5L102.6 225.5Q102.1 227 100.6 227H61Q59 227 59.8 225L122 66Q122.7 64 124 64ZM146.6 102L125.1 160.9H168.1ZM306 212.5H341Q343 212.5 343 214.5V236.4C389.3 236.4 418 262 418 300.2C418 338.6 389.3 364.2 343 364.2V385Q343 387 341 387H306Q304.5 387 304.5 385V364.2C257 364.2 227.5 339.4 227.5 300.2C227.5 261 257 236.4 304.5 236.4V214.5Q304.5 212.5 306 212.5ZM304.5 266.5C280 266.5 266 279 266 300.2C266 321 280.5 334 304.5 334ZM343 266.5V334C366.5 334 379.1 321 379.1 300.2C379.1 279.5 366.9 266.5 343 266.5Z"/></svg><span class="layout-label" id="layout-label" title="The current keyboard layout">EN</span></div>
           <div class="demo-bar"><i></i><i></i><i></i>New Message</div>
           <div class="mail-head"><span>To: Anna</span></div>
           <div class="doc idle" id="doc" tabindex="0" role="textbox" aria-multiline="true"
@@ -588,7 +590,7 @@
       <div class="setup">
         <ol>
           <li><span><b>Install.</b> Download the installer above, open it and follow its steps. Ambitype opens when it finishes.</span></li>
-          <li><span><b>Allow Accessibility access.</b> macOS asks right away: open System Settings → Privacy &amp; Security → Accessibility and turn on Ambitype. The menu bar then shows your current layout, such as <b>EN</b>.</span></li>
+          <li><span><b>Allow Accessibility access.</b> macOS asks right away: open System Settings → Privacy &amp; Security → Accessibility and turn on Ambitype. Its icon then appears in the menu bar: a key with <b>A</b> and <b>Ф</b>.</span></li>
           <li><span><b>Have two layouts.</b> Ambitype needs at least two. Add one in System Settings → Keyboard → Text Input → Input Sources: Edit…</span></li>
           <li><span><b>Type.</b> That's all. The language models are inside the app, and the settings are already tuned.</span></li>
         </ol>
@@ -625,7 +627,7 @@
         <p class="intro">Something else? <a href="https://github.com/nauroman/ambitype-site/issues">See questions others asked</a> or <a href="https://github.com/nauroman/ambitype-site/issues/new">ask a new one on GitHub</a>.</p>
       </div>
       <dl class="faq">
-        <div><dt>Where is Ambitype after I open it?</dt><dd>It has no window. Look in the menu bar for the current layout, such as EN or RU. Click it to turn Ambitype on or off, fix or undo the last word, turn it off in the app you are using, or open Settings.</dd></div>
+        <div><dt>Where is Ambitype after I open it?</dt><dd>It has no window. Look in the menu bar for its icon, a key with A and Ф. Click it to turn Ambitype on or off, fix or undo the last word, turn it off in the app you are using, or open Settings.</dd></div>
         <div><dt>It changed a word I meant to type</dt><dd>Tap <kbd>⌥</kbd> on its own right away to put the word back. Ambitype keeps that word as typed from then on; remove it in Settings, under Words to keep as typed, to let Ambitype change it again.</dd></div>
         <div><dt>The menu bar shows a warning triangle</dt><dd>Ambitype has no Accessibility access yet. Click the triangle, choose <b>Grant Accessibility access…</b> and turn on Ambitype.</dd></div>
         <div><dt>The switch is on, but Ambitype still asks for access</dt><dd>In Accessibility settings, select Ambitype and remove it with <b>−</b>. Then choose <b>Grant Accessibility access…</b> in the Ambitype menu and turn it on again.</dd></div>
