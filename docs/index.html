@@ -13,18 +13,19 @@
 <meta property="og:description" content="Typed in the wrong layout? Keep typing. ghbdtn becomes привет, in any app.">
 <meta property="og:image" content="https://nauroman.github.io/ambitype-site/images/icon-512.png">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/png" href="images/favicon-64.png">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
+<link rel="icon" type="image/svg+xml" href="images/icon.svg">
 <style>
-  /* Layout: a quiet desk in the macOS manner. Mist canvas, white sheets, hairlines. One accent, the blue caret
-     of the app icon, marks what Ambitype changed; ink buttons stand for the store badges. Keys appear as real
-     keycaps with two legends, Latin and Cyrillic, because that is what the app is about. */
+  /* Layout: a quiet desk in the macOS manner. Mist canvas, white sheets, hairlines. One accent, the blue of the
+     app icon, marks what Ambitype changed; ink buttons stand for the store badges. Keys appear as real keycaps with
+     two legends, Latin and Cyrillic, as on the icon, because that is what the app is about. */
   :root {
     --paper: #f4f4f6;      /* canvas */
     --sheet: #ffffff;      /* windows, panels */
-    --ink: #1c1c1f;        /* text and main buttons, the "A" of the icon */
+    --ink: #1c1c1f;        /* text and main buttons */
     --ink-2: #5e5e66;      /* secondary text */
     --rule: #e1e1e6;       /* hairlines */
-    --caret: #007aff;      /* the icon's caret: changes, focus, links */
+    --caret: #007aff;      /* the icon's blue keycap: changes, focus, links */
     --caret-text: #0062cc; /* the accent as text on light ground (AA) */
     --caret-wash: #e8f1ff; /* faint accent fill */
     --on-ink: #ffffff;
@@ -94,7 +95,7 @@
     backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--rule); }
   header.top .wrap { display: flex; align-items: center; gap: var(--s5); height: 60px; }
   .brand { display: flex; align-items: center; gap: var(--s2); font-weight: 600; font-size: 18px; color: var(--ink); text-decoration: none; }
-  .brand img { width: 28px; height: 28px; }
+  .brand img { width: 24px; height: 24px; }
   nav.sections { margin-left: auto; display: flex; gap: var(--s5); font-size: 15px; }
   nav.sections a { color: var(--ink-2); text-decoration: none; }
   nav.sections a:hover { color: var(--ink); }
@@ -351,7 +352,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="images/favicon-64.png" width="28" height="28" alt="">Ambitype</a>
+    <a class="brand" href="#"><img src="images/icon.svg" width="24" height="24" alt="">Ambitype</a>
     <nav class="sections" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#fixes">Fixes</a>
