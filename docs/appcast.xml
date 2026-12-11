@@ -7,17 +7,17 @@
     <title>Ambitype</title>
     <link>https://nauroman.github.io/ambitype-site/</link>
     <item>
-      <title>Ambitype 1.3.4</title>
-      <pubDate>Thu, 10 Dec 2026 04:18:54 +0000</pubDate>
-      <sparkle:version>202612092117</sparkle:version>
-      <sparkle:shortVersionString>1.3.4</sparkle:shortVersionString>
+      <title>Ambitype 1.3.5</title>
+      <pubDate>Fri, 11 Dec 2026 19:28:31 +0000</pubDate>
+      <sparkle:version>202612111226</sparkle:version>
+      <sparkle:shortVersionString>1.3.5</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/nauroman/ambitype-site/releases/tag/v1.3.4</sparkle:fullReleaseNotesLink>
-      <enclosure url="https://github.com/nauroman/ambitype-site/releases/download/v1.3.4/Ambitype-1.3.4.zip" type="application/octet-stream" sparkle:edSignature="kY7S483jKp+dmgExRKVPW93ppoLxly0JTo6oRxEod5S1Dv5Y1yfpFB5FC2ZC/EUliENis9rb7cQOd6cWSpM3CA==" length="73881426"/>
+      <sparkle:fullReleaseNotesLink>https://github.com/nauroman/ambitype-site/releases/tag/v1.3.5</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/nauroman/ambitype-site/releases/download/v1.3.5/Ambitype-1.3.5.zip" type="application/octet-stream" sparkle:edSignature="hhmR+bMZeD5/8CMg2pi/9cy9jm3fG8INm40voe3yZlYa63gKsPahB9omfiQ8wxkDTyAWBxA4vGxeYRHu52KDCg==" length="73881637"/>
     </item>
   </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: /GA4Y3skU5AsB5QwYbSIZQ7DPk3mUFeSCrkmO8QwQKu5t/RCVQLiQWGmzys0Gz8dAPZVhR2mLGJt5NeJiQMQBw==
+edSignature: 1cWE3QBKSXZabe85XOgnCJXRLRcCx1mQ9BCwKfsCR3TdxbwFL+2CUNJuNljGD1TiK5e1Oo2OfoE77y/YwOqFAg==
 length: 1254
 -->
