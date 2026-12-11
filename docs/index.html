@@ -684,7 +684,7 @@
       <span>© 2026 Ambitype · <a class="wiserelay-credit" href="https://wiserelay.ca/" target="_blank" rel="noopener noreferrer" aria-label="Build by wiserelay.ca (opens in a new tab)">Build by <span class="wiserelay-credit-name">wiserelay.</span><span class="wiserelay-credit-tld">ca</span></a></span>
       <span><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/nauroman/ambitype-site/issues">Questions</a> · <a href="https://ko-fi.com/nauroman">Donate</a></span>
     </div>
-    <p class="credits">Ambitype's language models are built from FrequencyWords (Hermit Dave, OpenSubtitles 2018, CC BY-SA 4.0), wordfreq (Robyn Speer, CC BY-SA 4.0), the Leipzig Corpora Collection (CC BY 4.0) and, for Russian, the words of Den4ikAI/russian_dialogues (Denis Petrov, MIT); the ё dictionary is eyo (MIT). The Mac app updates itself with Sparkle (MIT). The demo on this page uses the most frequent FrequencyWords words.</p>
+    <p class="credits">Ambitype's language models are built from FrequencyWords (Hermit Dave, OpenSubtitles 2018, CC BY-SA 4.0), wordfreq (Robyn Speer, CC BY-SA 4.0), the Leipzig Corpora Collection (CC BY 4.0) and, for Russian, the words of Den4ikAI/russian_dialogues (Denis Petrov, MIT); the ё dictionary is eyo (MIT). The Mac app updates itself with Sparkle (MIT). The demo on this page uses the most frequent FrequencyWords words and the abbreviations Ambitype learned from the Leipzig corpora.</p>
   </div>
 </footer>
 
@@ -792,9 +792,11 @@
     var s = document.createElement("script");
     s.src = "words/" + l + ".js";
     s.onload = s.onerror = function () {
-      var words = new Set(((window.DEMO_WORDS || {})[l] || "").split(" ")), prefixes = new Set();
+      // The lists go from the most frequent word down: a word's place tells how common it is.
+      var list = ((window.DEMO_WORDS || {})[l] || "").split(" "), words = new Set(list), prefixes = new Set(), rank = new Map();
+      list.forEach(function (w, i) { if (!rank.has(w)) rank.set(w, i); });
       words.forEach(function (w) { for (var i = 1; i <= w.length; i++) prefixes.add(w.slice(0, i)); });
-      lex[l] = { words: words, prefixes: prefixes };
+      lex[l] = { words: words, prefixes: prefixes, rank: rank };
       var then = loading[l]; delete loading[l];
       then.forEach(function (f) { f(); });
     };
@@ -854,9 +856,11 @@
     setTimeout(function () { tok.fresh = false; render(); }, 1400);
   }
 
-  // Convert a word to layout l.
+  // Convert a word to layout l. `retypes` counts switches and accents: capitals wait for the next look after one.
+  var retypes = 0;
   function convert(tok, l, why) {
     var before = text(tok);
+    retypes++;
     tok.undo = { keys: tok.keys.map(function (k) { return k.l; }), override: tok.override };
     tok.keys.forEach(function (k) { k.l = l; });
     tok.fixed = true;
@@ -903,6 +907,7 @@
       tok.undo = { keys: tok.keys.map(function (k) { return k.l; }), override: tok.override };
       tok.override = at >= 0 ? before.slice(0, at) + out + before.slice(at + w.length) : out;
       tok.fixed = true; flash(tok);
+      if (fix[1] !== "obvious typo") retypes++;
       note(before, tok.override, fix[1]);
     }
   }
@@ -934,42 +939,109 @@
     render();
   }
 
-  // ---- A capital for the line's first word, by the app's rule: once the line is finished (Return) or its first
-  // sentence is, where the line opens a sentence (a new message, or after a line that ended one) and reads as prose:
-  // three words or more (one or two that end with . ! ? at Return), all of letters, the first one and two thirds of
-  // them words of the first word's language. So "ci vediamo più tardi", whose "ci" stays on the English layout as
-  // typed, gets none, as in the app. The app also leaves code, acronyms and long lines alone; the demo's lines are none.
+  // ---- Capitals, by the app's rule. A word gets its capital once the word after it is finished, at a pause or at
+  // Return; a line with ";" gets none. English i is always I ("i think" → "I think"), but not code's i ("for i in",
+  // "where i is"). After a word that ends a sentence (. ! ?, not an ellipsis, a number, a single letter or an
+  // abbreviation: "Mr.", "ул."), the next sentence's first word: "всё. как" → "всё. Как". The line's first word once the
+  // line or its first sentence is finished, where the line opens a sentence (a new message, or after a line that ended
+  // one) and reads as prose: three words or more (one or two that end with . ! ? at Return), all of letters, the first
+  // one and two thirds of them words of the first word's language. So "ci vediamo più tardi", whose "ci" stays on the
+  // English layout as typed, gets none, as in the app; nor does a word whose first letter an accent key made ("έχω").
+  // The app also leaves code and acronyms alone; the demo knows neither.
   var ONE_LETTER = ["я", "в", "с", "к", "у", "о", "и", "а", "е", "і", "з", "й", "ѝ", "a", "ο", "η", "ή", "ω"];
-  function closesSentence(s) {
-    s = s.replace(/["'»”’)\]]+$/, "");
-    return /[.!?]$/.test(s) && !/\.\.$/.test(s);
+  var ABBREVIATIONS = ("mr mrs ms mx dr st jr sr mt lt col gen capt sgt rev hon prof gov sen rep vs fig no vol pp ch sec " +
+    "approx dept г гг д ул пр просп пер пл наб кв корп стр обл пос им св см рис тел тыс млн млрд руб коп проф акад доц " +
+    "ст гл др англ рус лат вул буд ім м р грн").split(" ");
+  // And those the app learned from each language: words the Leipzig corpora (CC BY 4.0) write with a period and go on
+  // in lowercase after ("bzw.", "etc."; Russian "ок." for около, so "ок. пока" keeps its "пока").
+  var LEARNED = {ru: "bros co corp cyp ed eds hrsg inc ltd pol pp авт англ букв вв вступ вып гг гл гос греч грн губ дис долл др евр ед жен жит зав изд илл исп ит канд кв кит кн ком коп куб лат мед мес мин мл млн млрд мн муз наз назв напр наст науч нач нем обл обр общ ок отд пг пед пер пом пр предисл прим проц проч ред редколл рис род рр руб русск сб св сек сер сл см соавт совм совр сокр соч спб спец ср ст стб стр тт тыс укр ул ум уч учеб фр чел экз яз", uk: "al ch co corp cт ed eds hrsg inc jr ltd nr op pp sp var vol авт автореф адм акад англ арк атм бас бл буд біол вв вип вис вих внутр вул відп геол гл глиб год город госп гр грец грецьк груд губ гірн гірничодоб дек деп держ дес дж див дис док докт дол доп др екон жовт журн зав заг заст зах зб збагач зв зовн зол зх кам канд кв квіт кл кн коеф коп крб крим куб кін лат літ мал мед мол моск мт мф міжнар місц навч наз напр нар наук нац нач нім обл ог од ок оо оп ор ос осн парт пд пед пер пл пн пов пол польс пом пор поч пр прибл прим пром проф півд півн рад ред редкол редколл респ рис род родов розд рос рр рт руб св сек сел сер соц спб спец спр співавт ст стор стр студ ступ сх сіль табл тв тер техн технол тис торг трав трлн тт угор укр упоряд фр фіз філол філос харч хв хім цнт черніг чл чол шотл шт європ іл ім ін інш іст істор італ", bg: "al co ed eds ibid inc jr ltd nr op pp press var vol абз анг англ ас бр букв бълг вж вкл гл год дв дка дн доп доц др ед зав зам ив изд итал каб кв кит км кн лат лв мин мл млн млрд мм мн надм напр нар нач нем об обр ок оп осн отг пр респ сл см ср ст стр съст тел тиб ул унив фиг фр хил хр чл", mk: "ed ibid ltd анг англ букв вл лат оп погл прев санск сос сост ур", el: "al ch cit co const ed eds hrsg ibid inc jr ltd sp spp var venice έκδ αγγ αγγλ απεβ απογρ βασ βλ γαλ γαλλ γεν γενν γερμ εβρ εικ ενν επίμ επιμ ημ ισπ ιταλ λατ λατιν ματθ μτφ ολλανδ πβ περ πληθ πρβλ προφ στρ τερμ τουρκ υψόμ", de: "abb abs anl anm az bez bgm bros bspw bzw ca chr co corp dr dt engl etc ev evtl exkl fr geb gg ggf hann hbf hertz hl hr ii iii immens inc ing inkl iv jg jr jun kath kft konz kult labg li lkr lt ltd med mi mill min mind mio mr mrd mrs mwst nr ntv oberhaus oö prof rd re sa sch sek sen sog spvgg st std stellv str stv tel usw vgl vi vol vs xvi zrt zzgl", fr: "bros cat co dr env etc ex fdj fr inc jr ltd op pp", es: "abr ago aprox art blvd bros bs chih co corp dic ej ene etc feb hh hnos hrs hs inc izq jr jul jun kms lic ltd ltda may min nov núm oct oo pág set sr sra st tam ud uu vs www", it: "art artt bros ch cit civ co corp ecc es etc gr inc jr lgs ltd mq mt op pp prof sec ss sup vs", pt: "adm art cf cia co corp dir ed esq etc inc jr ltd ltda obs ol próx pág rel sr sra sáb tel", en: "al ala alta anh apol approx apr ariz assn assoc aug ave blvd bros ca calif cf ch chap cir cit claud co col colo comm comp conf cong conn cor corp dec dept diss div dr drs ed edn eds eg eng eq equiv esp esq est etc ext feb ff fig finkelman fl fla fr fri ft ga gen gov govt gr heb hist hwy ibid ie inc ind jr kan ky lat lb lbs lit ltd ltda mar mich min minn mo mon mr mss mt neb nev nos nov nr num oct okla ont op ore oz pa pg pgs phys pl pp proc prof pt publ pyth qtd que rd rep res resp ret retd rev sask sen sep sept seq serv sess sp spp sq sqq sr st supp surs tbsp temp tenn tex thurs tr trans transl tsp tues univ va viz vol vols vs vt wed wis xvii yrs", pl: "al ang art asp bm br bryg bł ch cz czyt dn dol dot ds dw egz etc ew fot gen godz gr hab im in inc itd itp jr jęz kal kpt ks kw lek ltd maks min mkw mł młp np nt ok oo op pb pkt pl pn pol por pow poz pp proc prof prom przyp pt pw płd płn red sek sierż sp st sygn sz sześc szt tel temp tj tys tzn tzw ub ukr ul ur ust wlkp woj ws ww wys wz zb zm zw łac śp św", cs: "apod atd bros ch corp csc fr hl hod ii iii inc iv jr ltd min mj ml mld měs např nez obr odst popř pozn př red resp sb soc spol st tis tj tzn tzv vi vii viii vs xiii xiv xvi čl čs", tr: "dk jr md san vb vs şti"};
+  function isAbbreviation(w, l) {
+    w = lower(w, l);
+    return ABBREVIATIONS.indexOf(w) >= 0 || (" " + (LEARNED[l] || "") + " ").indexOf(" " + w + " ") >= 0;
   }
-  function capitalize(atReturn) {
-    var words = line.filter(function (t) { return t.word; });
-    if (!words.length || !line[0].word || words[0].capped) return;
-    var first = words[0], was = text(first), l = lastL(first);
-    if (done.length) {
-      var prev = done[done.length - 1].filter(function (t) { return t.word; }).pop();
-      if (prev && !closesSentence(text(prev))) return;
+  var I_FORMS = ["i", "i'm", "i'll", "i've", "i'd", "i’m", "i’ll", "i’ve", "i’d"];
+  function lower(s, l) { return l === "tr" ? s.toLocaleLowerCase("tr") : s.toLowerCase(); }
+  function bare(s) { return s.replace(/^\P{L}+|\P{L}+$/gu, ""); }   // the word without the signs around it
+  function endsSentence(s, l) {
+    var tail = s.replace(/^[(«"'“‘\[]+/, "").replace(/["'»”’)\]]+$/, ""), last = tail.slice(-1);
+    if (/(\.\.|…)$/.test(tail)) return false;
+    if (last === ";") return /^\P{L}*\p{Script=Greek}/u.test(tail);   // the Greek question mark
+    if (!last || ".!?؟".indexOf(last) < 0) return false;
+    var word = tail.replace(/^[.!?؟]+|[.!?؟]+$/g, "");
+    if (word.indexOf(".") >= 0) return false;
+    if (last !== ".") return true;
+    return !!word && !/^\p{L}$/u.test(word) && !/^\p{N}+$/u.test(word) && !isAbbreviation(word, l);
+  }
+  // is, has, starts: a verb of a thing, never of I ("where i is the index").
+  function thirdPerson(w) {
+    if (["is", "has", "does", "isn't", "hasn't", "doesn't", "isn’t", "hasn’t", "doesn’t", "equals"].indexOf(w) >= 0) return true;
+    if (Array.from(w).length < 4 || !/s$/.test(w) || /(ss|us|is|as|os)$/.test(w) || !lex.en) return false;
+    var rank = lex.en.rank, stem = rank.get(w.slice(0, -1));
+    return stem !== undefined && (!rank.has(w) || stem < rank.get(w));
+  }
+  function lineOpens(l) {
+    for (var i = done.length - 1; i >= 0; i--) {
+      var ws = done[i].filter(function (t) { return t.word; });
+      if (ws.length) return endsSentence(text(ws[ws.length - 1]), l);
     }
-    var sentenceDone = words.slice(1).some(function (t) { return closesSentence(text(t)); });
-    if (!atReturn && !sentenceDone) return;
-    var cores = words.map(function (t) { return core(text(t), l); });
-    if (!cores.every(function (w) { return /^[\p{L}'’-]+$/u.test(w); })) return;
-    if (!(cores.length >= 3 || (atReturn && /[.!?]$/.test(text(words[words.length - 1]).replace(/["'»”’)\]]+$/, ""))))) return;
-    if (cores.length === 2 && /^\p{Lu}/u.test(text(words[1]))) return;
-    var bare = was.replace(/[.,!?;:)»"…]+$/, "");
-    if (!/^[\p{Ll}'’]+$/u.test(bare) || (Array.from(bare).length < 2 && ONE_LETTER.indexOf(bare) < 0)) return;
-    if (!isWord(l, cores[0]) || cores.filter(function (w) { return isWord(l, w); }).length * 3 < cores.length * 2) return;
-    var c = Array.from(was)[0], cap = l === "el" ? c.toUpperCase() : c.toLocaleUpperCase(l);
-    if (cap === c) return;   // Hebrew, Arabic, Persian: no capitals
-    first.override = cap + was.slice(c.length);
-    first.capped = true;
-    flash(first);
-    note(was, first.override, "capital at the start of a sentence");
+    return true;
+  }
+  function readsAsProse(words, atReturn, l) {
+    var cores = words.map(function (t) { return bare(text(t)); }).filter(Boolean);
+    var end = words.length ? text(words[words.length - 1]).replace(/["'»”’)\]]+$/, "") : "";
+    if (!cores.length || !cores.every(function (w) { return /^[\p{L}'’-]+$/u.test(w); })) return false;
+    if (!(cores.length >= 3 || (atReturn && /[.!?]$/.test(end)))) return false;
+    if (cores.length === 2 && /^\p{Lu}/u.test(cores[1])) return false;
+    var known = function (w) { return isWord(l, lower(w, l)); };
+    return known(cores[0]) && cores.filter(known).length * 3 >= cores.length * 2;
+  }
+  // kind: "word" (a word was just finished), "pause" or "enter".
+  function capitals(kind) {
+    var words = line.filter(function (t) { return t.word; }), atReturn = kind === "enter", opens = null;
+    if (words.some(function (t) { return text(t).indexOf(";") >= 0; })) return;
+    function finished(t) { return line.indexOf(t) < line.length - 1; }
+    function charsFrom(t) { return line.slice(line.indexOf(t)).reduce(function (n, u) { return n + (u.space ? 1 : Array.from(text(u)).length); }, 0); }
+    words.forEach(function (t, j) {
+      if (t.locked || !(finished(t) || atReturn)) return;
+      var later = words.slice(j + 1);
+      if (kind === "word" && !later.some(function (u) { return finished(u) && /\p{L}/u.test(text(u)); })) return;
+      var typed = text(t), c = Array.from(typed)[0] || "", l = lastL(t), why;
+      if (!t.override && deadKey(t.keys[0].l, t.keys[0])) return;
+      var w = bare(typed), after = typed.slice(w.length);
+      if (!/^\p{Ll}$/u.test(c) || !w || typed.indexOf(w) !== 0 || !/^[\p{Ll}'’]+$/u.test(w)) return;
+      if (l === "en" && I_FORMS.indexOf(w) >= 0) {
+        var prev = j ? bare(text(words[j - 1])).toLowerCase() : "", next = later.length ? text(later[0]) : "";
+        if (["for", "let", "var", "int", "each", "foreach", "set"].indexOf(prev) >= 0
+            || ["in", "=", "of", "<", "++", "+=", "-="].indexOf(next) >= 0
+            || (w === "i" && !after && thirdPerson(bare(next).toLowerCase()))
+            || (after && !/^[,.!?]+$/.test(after))) return;
+        why = "English I is always a capital";
+      } else {
+        if (/^:/.test(after) || (/^\.(?!\.)/.test(after) && (Array.from(w).length === 1 || isAbbreviation(w, l)))) return;
+        if (Array.from(w).length < 2 && ONE_LETTER.indexOf(w) < 0) return;
+        if (j) {
+          if (!endsSentence(text(words[j - 1]), lastL(words[j - 1]))) return;
+        } else {
+          var sentenceDone = later.some(function (u) { return finished(u) && endsSentence(text(u), lastL(u)); });
+          if (!(atReturn || sentenceDone) || line[0].space || charsFrom(t) > 120) return;
+          if (opens === null) opens = lineOpens(l);
+          if (!opens || !readsAsProse(words, atReturn, l)) return;
+        }
+        why = "capital at the start of a sentence";
+      }
+      if (!atReturn && charsFrom(t) > 60) return;   // too far back to retype before the line ends
+      var cap = l === "el" ? c.toUpperCase() : c.toLocaleUpperCase(l);
+      if (cap === c) return;   // Hebrew, Arabic, Persian: no capitals
+      if (!t.undo) t.undo = { keys: t.keys.map(function (k) { return k.l; }), override: t.override };
+      t.override = cap + typed.slice(c.length);
+      t.fixed = true;
+      flash(t);
+      note(typed, t.override, why);
+    });
   }
 
   var pauseTimer = null;
+  function pause() { checkEnd(lastWord()); capitals("pause"); render(); }
   function type(code, shift) {
     var m = LAYOUT[layout][code];
     if (!m || !(m[shift ? 1 : 0] || deadKey(layout, { code: code, shift: shift }))) return false;
@@ -979,20 +1051,23 @@
     tok.keys.push({ code: code, shift: !!shift, l: layout });
     checkEarly(tok);
     clearTimeout(pauseTimer);
-    pauseTimer = setTimeout(function () { checkEnd(lastWord()); render(); }, 700);
+    pauseTimer = setTimeout(pause, 700);
     return true;
   }
   function space() {
     clearTimeout(pauseTimer);
-    var tok = line[line.length - 1];
-    if (tok && tok.word) { checkEnd(tok); capitalize(false); }
+    var tok = line[line.length - 1], was = retypes;
+    if (tok && tok.word) checkEnd(tok);
     line.push({ space: true });
+    // As in the app, capitals wait for the next look when this word was switched or got its accent.
+    if (tok && tok.word && retypes === was) capitals("word");
+    pauseTimer = setTimeout(pause, 700);
   }
   function enter() {
     clearTimeout(pauseTimer);
     var tok = line[line.length - 1];
     if (tok && tok.word) checkEnd(tok);
-    capitalize(true);
+    capitals("enter");
     done.push(line); line = [];
     if (done.length > 3) done.shift();
   }
@@ -1101,7 +1176,7 @@
     if (!touring) return;
     if (idle()) { tourTimer = setTimeout(tick, 500); return; }
     if (step >= script.length) {
-      checkEnd(lastWord()); render();
+      pause();
       tourTimer = setTimeout(nextRound, 4000);
       return;
     }
@@ -1122,7 +1197,7 @@
   }
   function startTour() {
     reset(); step = 0;
-    if (reduce) { script.forEach(play); checkEnd(lastWord()); render(); return; }
+    if (reduce) { script.forEach(play); pause(); return; }
     touring = true; doc.classList.add("idle");
     tourTimer = setTimeout(tick, 900);
   }
