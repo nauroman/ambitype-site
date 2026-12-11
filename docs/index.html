@@ -411,7 +411,7 @@
         <div class="controls" id="controls" hidden>
           <button type="button" class="press" id="tap"><kbd>⌥</kbd><span id="tap-label">Tap to undo or convert</span></button>
           <button type="button" class="press plain" id="replay">Replay</button>
-          <span class="hint kbd-only" id="hint">Click the message and type <b id="hint-keys">ghbdtn rfr ltkf</b> on your keyboard, in any layout. Tap <kbd>⌥</kbd> or <kbd>Alt</kbd> on its own to undo a fix.</span>
+          <span class="hint kbd-only" id="hint">Click the message and type <b id="hint-keys">ghbdtn rfr ltkf</b> on your keyboard, in any layout. Tap <kbd>⌥</kbd> on its own to undo a fix (<kbd>Ctrl</kbd> on Windows).</span>
         </div>
         <div class="edits" id="edits-box">
           <span class="what">What Ambitype did</span>
@@ -476,18 +476,18 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="fixes-title">Small fixes on the way</h2>
-        <p class="intro">While it watches the layout, Ambitype also fixes slips it can be sure of. Where two spellings could both be right, it leaves the word alone.</p>
+        <p class="intro">While it watches the layout, Ambitype also fixes slips it can be sure of. Where two spellings could both be right, it leaves the word alone, and lines of code and commands get none of these fixes. Turn off Fix typos in Settings, and typos, spaces, sentence capitals, apostrophes, hyphens and commas are left to you.</p>
       </div>
       <div class="fixes">
         <div class="fix">
           <h3>Wrong layout</h3>
-          <ul><li><del class="w" data-ex="typed">ghbdtn</del><span class="to">→</span><ins class="w" data-ex="word" lang="ru">привет</ins></li><li data-ex-row="back"><del class="w" data-ex="back-typed">руддщ</del><span class="to">→</span><ins class="w" data-ex="back">hello</ins></li></ul>
-          <p>Retyped, and the layout switched, so the next words come out right too.</p>
+          <ul><li><del class="w" data-ex="typed">ghbdtn</del><span class="to">→</span><ins class="w" data-ex="word" lang="ru">привет</ins></li><li data-ex-row="back"><del class="w" data-ex="back-typed">руддщ</del><span class="to">→</span><ins class="w" data-ex="back">hello</ins></li><li><del class="w" lang="ru">спасибою</del><span class="to">→</span><ins class="w" lang="ru">спасибо.</ins></li></ul>
+          <p>Retyped, and the layout switched, so the next words come out right too. A full stop or comma pressed where it sits on an English keyboard comes out as one.</p>
         </div>
         <div class="fix">
           <h3>Obvious typos</h3>
-          <ul><li><del class="w">becuase</del><span class="to">→</span><ins class="w">because</ins></li><li data-ex-row="typo"><del class="w" data-ex="typo-from" lang="ru">сегодян</del><span class="to">→</span><ins class="w" data-ex="typo-to" lang="ru">сегодня</ins></li></ul>
-          <p>Only when exactly one word fits. Names, slang and terms stay as typed. You can turn it off in Settings.</p>
+          <ul><li><del class="w">becuase</del><span class="to">→</span><ins class="w">because</ins></li><li data-ex-row="typo"><del class="w" data-ex="typo-from" lang="ru">сегодян</del><span class="to">→</span><ins class="w" data-ex="typo-to" lang="ru">сегодня</ins></li><li><del class="w">thankyou</del><span class="to">→</span><ins class="w">thank you</ins></li></ul>
+          <p>Only when exactly one word fits, and two words typed together are split. Names, slang and terms stay as typed.</p>
         </div>
         <div class="fix">
           <h3>Ё in Russian</h3>
@@ -503,6 +503,21 @@
           <h3>TWo CApitals</h3>
           <ul><li><del class="w">ПРивет</del><span class="to">→</span><ins class="w">Привет</ins></li><li><del class="w">HEllo</del><span class="to">→</span><ins class="w">Hello</ins></li></ul>
           <p>A Shift held a moment too long. <span class="w">MHz</span>, <span class="w">IDs</span> and <span class="w">GmbH</span> stay.</p>
+        </div>
+        <div class="fix">
+          <h3>Capitals and apostrophes</h3>
+          <ul><li><del class="w" lang="ru">хорошо. как</del><span class="to">→</span><ins class="w" lang="ru">хорошо. Как</ins></li><li><del class="w">i dont know</del><span class="to">→</span><ins class="w">I don't know</ins></li><li><del class="w">cest</del><span class="to">→</span><ins class="w" lang="fr">c'est</ins></li></ul>
+          <p>A sentence starts with a capital, and English I is always one. An apostrophe goes in only where one spelling is a word: <span class="w">cant</span> and <span class="w">wont</span> stay.</p>
+        </div>
+        <div class="fix">
+          <h3>Spaces</h3>
+          <ul><li><del class="w">tomorrow , ok ?</del><span class="to">→</span><ins class="w">tomorrow, ok?</ins></li><li><del class="w" lang="ru">привет,как</del><span class="to">→</span><ins class="w" lang="ru">привет, как</ins></li></ul>
+          <p>Doubled spaces and spaces before a mark go, and a comma gets its space after it. Indents, aligned columns and code keep theirs.</p>
+        </div>
+        <div class="fix">
+          <h3>Hyphens and commas</h3>
+          <ul><li><del class="w" lang="ru">кто то</del><span class="to">→</span><ins class="w" lang="ru">кто-то</ins></li><li><del class="w" lang="ru">думаю что</del><span class="to">→</span><ins class="w" lang="ru">думаю, что</ins></li><li><del class="w" lang="uk">хто небудь</del><span class="to">→</span><ins class="w" lang="uk">хто-небудь</ins></li></ul>
+          <p>In Russian and Ukrainian, only where the rule is almost never wrong. Take one back with ⌥, and Ambitype won't put it between those two words again.</p>
         </div>
         <div class="fix">
           <h3>Smileys</h3>
@@ -525,13 +540,13 @@
       </div>
       <div>
         <h2 id="option-title">Wrong guess? Tap ⌥.</h2>
-        <p class="intro">Tap Option on its own, quickly, and Ambitype puts the word at the cursor back the way you typed it. If it didn't change that word, the same tap converts it to your other layout. To fix text typed earlier, select it and tap ⌥.</p>
+        <p class="intro">Tap Option on its own, quickly, and Ambitype puts the word at the cursor back the way you typed it. If it didn't change that word, the same tap converts it to your other layout. To fix text typed earlier, select it and tap ⌥. On Windows, tap Ctrl instead.</p>
         <ul class="points">
           <li><b>It learns from you.</b> Take back a word once, and Ambitype leaves it as typed from then on, in every app. You'll find these words in Settings. Tapped ⌥ by mistake? Tap it again to convert the word, and it comes off the list.</li>
-          <li><b>Option still works as usual.</b> Only a quick tap on its own counts. <span class="keys"><kbd>⌥</kbd><kbd>←</kbd></span> still jumps a word back.</li>
+          <li><b>The key still works as usual.</b> Only a quick tap on its own counts. <span class="keys"><kbd>⌥</kbd><kbd>←</kbd></span> still jumps a word back, and <span class="keys"><kbd>Ctrl</kbd><kbd>C</kbd></span> on Windows still copies.</li>
           <li><b>Three or more layouts?</b> Each tap moves the word to the next one.</li>
           <li><b>Prefer another shortcut?</b> Choose one in Settings.</li>
-          <li><b>Rather type on your own in some app?</b> Choose Disable in <i>app name</i> in the menu bar. Terminals, password managers, virtual machines and remote desktops are off from the start.</li>
+          <li><b>Rather type on your own in some app?</b> Choose Disable in <i>app name</i> in Ambitype's menu. Terminals, password managers, virtual machines and remote desktops are off from the start.</li>
         </ul>
       </div>
     </div>
@@ -576,7 +591,7 @@
         <div>
           <h3>Windows</h3>
           <p class="muted">Windows 10 (version 1809 or later) or Windows 11.</p>
-          <p class="small">The Microsoft Store keeps it up to date. All 17 languages are in it too.</p>
+          <p class="small">The Microsoft Store keeps it up to date. Windows asks for no permission: install it and type. The same languages and fixes as on a Mac; to undo a fix, tap Ctrl.</p>
         </div>
       </div>
     </div>
@@ -628,12 +643,12 @@
         <p class="intro">Something else? <a href="https://github.com/nauroman/ambitype-site/issues">See questions others asked</a> or <a href="https://github.com/nauroman/ambitype-site/issues/new">ask a new one on GitHub</a>.</p>
       </div>
       <dl class="faq">
-        <div><dt>Where is Ambitype after I open it?</dt><dd>It has no window. Look in the menu bar for its icon, a key with A and Ф. Click it to turn Ambitype on or off, fix or undo the last word, turn it off in the app you are using, or open Settings.</dd></div>
-        <div><dt>It changed a word I meant to type</dt><dd>Tap <kbd>⌥</kbd> on its own right away to put the word back. Ambitype keeps that word as typed from then on; remove it in Settings, under Words to keep as typed, to let Ambitype change it again.</dd></div>
+        <div><dt>Where is Ambitype after I open it?</dt><dd>It has no window. Look in the menu bar for its icon, a key with A and Ф (on Windows, in the notification area of the taskbar). Click it to turn Ambitype on or off, fix or undo the last word, turn it off in the app you are using, or open Settings.</dd></div>
+        <div><dt>It changed a word I meant to type</dt><dd>Tap <kbd>⌥</kbd> (<kbd>Ctrl</kbd> on Windows) on its own right away to put the word back. Ambitype keeps that word as typed from then on; remove it in Settings, under Words to keep as typed, to let Ambitype change it again.</dd></div>
         <div><dt>The menu bar shows a warning triangle</dt><dd>Ambitype has no Accessibility access yet. Click the triangle, choose <b>Grant Accessibility access…</b> and turn on Ambitype.</dd></div>
         <div><dt>The switch is on, but Ambitype still asks for access</dt><dd>In Accessibility settings, select Ambitype and remove it with <b>−</b>. Then choose <b>Grant Accessibility access…</b> in the Ambitype menu and turn it on again.</dd></div>
         <div><dt>Why doesn't it work in Terminal?</dt><dd>Terminals, password managers, virtual machines and remote desktops are off from the start: a retyped word there could run a command or reach another computer. You can turn Ambitype on for them in Settings.</dd></div>
-        <div><dt>Does it need the internet?</dt><dd>No. Everything happens on your computer. Once a day Ambitype checks this website for a new version; if there is one, it downloads it from GitHub and installs it when you step away from the computer. It sends nothing about you or what you type.</dd></div>
+        <div><dt>Does it need the internet?</dt><dd>No. Everything happens on your computer. Once a day the Mac version checks this website for a new version; if there is one, it downloads it from GitHub and installs it when you step away from the computer. The Windows version gets its updates from the Microsoft Store. Neither sends anything about you or what you type.</dd></div>
       </dl>
     </div>
   </section>
@@ -668,7 +683,7 @@
       <span>© 2026 Ambitype · <a class="wiserelay-credit" href="https://wiserelay.ca/" target="_blank" rel="noopener noreferrer" aria-label="Build by wiserelay.ca (opens in a new tab)">Build by <span class="wiserelay-credit-name">wiserelay.</span><span class="wiserelay-credit-tld">ca</span></a></span>
       <span><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/nauroman/ambitype-site/issues">Questions</a> · <a href="https://ko-fi.com/nauroman">Donate</a></span>
     </div>
-    <p class="credits">Ambitype's language models are built from FrequencyWords (Hermit Dave, OpenSubtitles 2018, CC BY-SA 4.0), wordfreq (Robyn Speer, CC BY-SA 4.0) and the Leipzig Corpora Collection (CC BY 4.0); the ё dictionary is eyo (MIT). The Mac app updates itself with Sparkle (MIT). The demo on this page uses the most frequent FrequencyWords words.</p>
+    <p class="credits">Ambitype's language models are built from FrequencyWords (Hermit Dave, OpenSubtitles 2018, CC BY-SA 4.0), wordfreq (Robyn Speer, CC BY-SA 4.0), the Leipzig Corpora Collection (CC BY 4.0) and, for Russian, the words of Den4ikAI/russian_dialogues (Denis Petrov, MIT); the ё dictionary is eyo (MIT). The Mac app updates itself with Sparkle (MIT). The demo on this page uses the most frequent FrequencyWords words.</p>
   </div>
 </footer>
 
@@ -897,7 +912,9 @@
     if (!tok) return;
     var before = text(tok);
     if (tok.fixed && tok.undo) {
-      tok.keys.forEach(function (k, i) { k.l = tok.undo.keys[i]; });
+      // Keys typed after a switch inside the word go back to the layout the word was started in, as the app does.
+      var was = tok.undo.keys;
+      tok.keys.forEach(function (k, i) { k.l = was[Math.min(i, was.length - 1)]; });
       tok.override = tok.undo.override;
       tok.fixed = false; tok.locked = true; tok.undo = null;
       setLayout(lastL(tok));
@@ -1090,9 +1107,11 @@
   // Phones and tablets have no physical keys to read, so there the message only plays the tour.
   if (root.hasAttribute("data-touch")) doc.removeAttribute("tabindex");
   else doc.addEventListener("focus", takeOver);
+  // The app's key: ⌥ (Alt) on a Mac, Ctrl on Windows. The demo takes a quick tap of either.
+  function tapKey(e) { return e.key === "Alt" || e.key === "Control"; }
   var optDownAt = 0, optClean = false;
   doc.addEventListener("keydown", function (e) {
-    if (e.key === "Alt") { optDownAt = e.timeStamp; optClean = true; e.preventDefault(); return; }
+    if (tapKey(e)) { optDownAt = e.timeStamp; optClean = true; e.preventDefault(); return; }
     optClean = false;
     if (e.metaKey || e.ctrlKey || e.altKey || e.key === "Tab") return;
     takeOver();
@@ -1105,7 +1124,7 @@
     if (changed) render();
   });
   doc.addEventListener("keyup", function (e) {
-    if (e.key !== "Alt") return;
+    if (!tapKey(e)) return;
     e.preventDefault();
     if (optClean && e.timeStamp - optDownAt < 350) { takeOver(); optionTap(); pressAnim(); }
     optClean = false;
