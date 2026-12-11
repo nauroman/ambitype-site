@@ -405,7 +405,7 @@
           <div class="mail-head"><span>To: Anna</span></div>
           <div class="doc idle" id="doc" tabindex="0" role="textbox" aria-multiline="true"
                aria-label="Sample message. Click it and type in the wrong keyboard layout to see Ambitype fix it.">
-            <div class="ln">привет как дела</div><div class="ln">see you tomorrow</div><div class="ln">я дома<span class="caret"></span></div>
+            <div class="ln">Привет как дела</div><div class="ln">see you tomorrow</div><div class="ln">я дома<span class="caret"></span></div>
           </div>
         </div>
         <div class="controls" id="controls" hidden>
@@ -416,9 +416,10 @@
         <div class="edits" id="edits-box">
           <span class="what">What Ambitype did</span>
           <ol id="edits">
-            <li><del class="w">ghb</del><span class="to">→</span><ins class="w">при</ins><span class="note">switched to Russian after three letters</span></li>
-            <li><del class="w">ыуу</del><span class="to">→</span><ins class="w">see</ins><span class="note">switched to English</span></li>
+            <li><del class="w">привет</del><span class="to">→</span><ins class="w">Привет</ins><span class="note">capital at the start of a sentence</span></li>
+            <li><del class="w">ыуу</del><span class="to">→</span><ins class="w">see</ins><span class="note">switched to English after three letters</span></li>
             <li><del class="w">tomorow</del><span class="to">→</span><ins class="w">tomorrow</ins><span class="note">obvious typo</span></li>
+            <li><del class="w">ljv</del><span class="to">→</span><ins class="w">дом</ins><span class="note">switched to Russian after three letters</span></li>
             <li><del class="w">z</del><span class="to">→</span><ins class="w">я</ins><span class="note">fixed once the next word made it clear</span></li>
           </ol>
         </div>
@@ -845,7 +846,7 @@
 
   function note(from, to, what) {
     edits.push({ from: from, to: to, what: what });
-    if (edits.length > 4) edits.shift();
+    if (edits.length > 5) edits.shift();
     renderEdits();
   }
   function flash(tok) {
@@ -933,6 +934,41 @@
     render();
   }
 
+  // ---- A capital for the line's first word, by the app's rule: once the line is finished (Return) or its first
+  // sentence is, where the line opens a sentence (a new message, or after a line that ended one) and reads as prose:
+  // three words or more (one or two that end with . ! ? at Return), all of letters, the first one and two thirds of
+  // them words of the first word's language. So "ci vediamo più tardi", whose "ci" stays on the English layout as
+  // typed, gets none, as in the app. The app also leaves code, acronyms and long lines alone; the demo's lines are none.
+  var ONE_LETTER = ["я", "в", "с", "к", "у", "о", "и", "а", "е", "і", "з", "й", "ѝ", "a", "ο", "η", "ή", "ω"];
+  function closesSentence(s) {
+    s = s.replace(/["'»”’)\]]+$/, "");
+    return /[.!?]$/.test(s) && !/\.\.$/.test(s);
+  }
+  function capitalize(atReturn) {
+    var words = line.filter(function (t) { return t.word; });
+    if (!words.length || !line[0].word || words[0].capped) return;
+    var first = words[0], was = text(first), l = lastL(first);
+    if (done.length) {
+      var prev = done[done.length - 1].filter(function (t) { return t.word; }).pop();
+      if (prev && !closesSentence(text(prev))) return;
+    }
+    var sentenceDone = words.slice(1).some(function (t) { return closesSentence(text(t)); });
+    if (!atReturn && !sentenceDone) return;
+    var cores = words.map(function (t) { return core(text(t), l); });
+    if (!cores.every(function (w) { return /^[\p{L}'’-]+$/u.test(w); })) return;
+    if (!(cores.length >= 3 || (atReturn && /[.!?]$/.test(text(words[words.length - 1]).replace(/["'»”’)\]]+$/, ""))))) return;
+    if (cores.length === 2 && /^\p{Lu}/u.test(text(words[1]))) return;
+    var bare = was.replace(/[.,!?;:)»"…]+$/, "");
+    if (!/^[\p{Ll}'’]+$/u.test(bare) || (Array.from(bare).length < 2 && ONE_LETTER.indexOf(bare) < 0)) return;
+    if (!isWord(l, cores[0]) || cores.filter(function (w) { return isWord(l, w); }).length * 3 < cores.length * 2) return;
+    var c = Array.from(was)[0], cap = l === "el" ? c.toUpperCase() : c.toLocaleUpperCase(l);
+    if (cap === c) return;   // Hebrew, Arabic, Persian: no capitals
+    first.override = cap + was.slice(c.length);
+    first.capped = true;
+    flash(first);
+    note(was, first.override, "capital at the start of a sentence");
+  }
+
   var pauseTimer = null;
   function type(code, shift) {
     var m = LAYOUT[layout][code];
@@ -949,13 +985,14 @@
   function space() {
     clearTimeout(pauseTimer);
     var tok = line[line.length - 1];
-    if (tok && tok.word) checkEnd(tok);
+    if (tok && tok.word) { checkEnd(tok); capitalize(false); }
     line.push({ space: true });
   }
   function enter() {
     clearTimeout(pauseTimer);
     var tok = line[line.length - 1];
     if (tok && tok.word) checkEnd(tok);
+    capitalize(true);
     done.push(line); line = [];
     if (done.length > 3) done.shift();
   }
